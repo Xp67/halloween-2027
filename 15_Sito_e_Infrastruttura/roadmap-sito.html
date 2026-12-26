@@ -49,7 +49,7 @@ footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-
 <body>
 <header><div class="w">
 <h1>busthorror.com</h1>
-<p>Gli step per portare il sito della festa online in tempo per l'<b>apertura dell'early bird a settembre 2027</b> e per la <b>serata del 30–31 ottobre</b>. Sul titolo fiscale la strada è decisa: provider certificato via API se si trova entro marzo, altrimenti scontrino battuto con il registratore all'ingresso. In tutti e due i casi il nostro biglietto vale da solo.</p>
+<p>Gli step per portare il sito della festa online in tempo per l'<b>apertura dell'early bird a settembre 2027</b> e per la <b>serata del 30–31 ottobre</b>. Sul titolo fiscale la strada è decisa: provider certificato via API se si trova entro marzo, altrimenti scontrino battuto con il registratore all'ingresso. In tutti e due i casi il nostro biglietto vale da solo. Il sito è un prodotto ELEFIX: biglietteria, scanner, programma PR e giochi sono già scritti e testati sui branch, da rivedere e unire.</p>
 </div></header>
 
 <main class="w">
@@ -78,7 +78,7 @@ footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-
 <text x="85" y="64" font-weight="700">Provider SIAE?</text><text x="85" y="82">entro marzo</text>
 <text x="85" y="164" font-weight="700">Pulizia repo</text><text x="85" y="182">una copia, su main</text>
 <text x="85" y="264" font-weight="700">Google Wallet</text><text x="85" y="282">add-on ELEFIX</text>
-<text x="290" y="114" font-weight="700">Infrastruttura</text><text x="290" y="132">tunnel, compose</text>
+<text x="290" y="114" font-weight="700">Istanza ELEFIX</text><text x="290" y="132">prodotto + dominio</text>
 <text x="495" y="114" font-weight="700">Funzioni</text><text x="495" y="132">PR, cassa, email</text>
 <text x="495" y="224" font-weight="700">Giochi</text><text x="495" y="242">su /giochi</text>
 <text x="700" y="114" font-weight="700">Staging + test</text><text x="700" y="132">carico a luglio</text>
@@ -113,7 +113,7 @@ footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-
 <h2>Gli step, fase per fase</h2>
 <p class="sub">In grassetto con il punto arancio gli step che bloccano la fase successiva. Barrati quelli già fatti.</p>
 <div class="phases" id="p"></div>
-<p class="note">Tratto da 15_Sito_e_Infrastruttura e 05_Biglietteria, aggiornato al 26 dicembre 2026 (decisione SIAE inclusa). I mesi sono una proposta.</p>
+<p class="note">Tratto da 15_Sito_e_Infrastruttura e 05_Biglietteria, aggiornato al 26 dicembre 2026, a fine giornata di lavoro. I mesi sono una proposta.</p>
 </main>
 
 <footer><div class="w">Sito su GetInvolved (Django, React, PostgreSQL) dietro un tunnel Cloudflare suo, a parte da ELEFIX. Deploy a <code>git pull</code>.</div></footer>
@@ -123,51 +123,54 @@ footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-
 const P=[
 {n:"0 · Decisioni",c:"#8e1b2b",s:0,e:1,w:"gennaio 2027",l:[
 ["done","Titolo fiscale: piano A provider via API, piano B registratore all'ingresso"],
-["k","Cercare il provider SIAE con API (entro marzo, se no piano B)"],
-["k","Data della festa (30 o 31 ottobre)"],
+["done","Stack: GetInvolved come prodotto ELEFIX, busthorror.com come istanza ELEFIX"],
 ["done","Dominio: busthorror.com"],
-["","Pagine pubbliche: Django o SPA con meta Open Graph"],
-["","Login: sessione con cookie o JWT"],
-["","Grafica: tema Material UI horror o CSS proprio"]]},
+["k","Data della festa (30 o 31 ottobre)"],
+["k","Contattare i provider SIAE (ricerca fatta: Boxol/ART4ART per primo), scelta entro marzo"],
+["k","Chi può creare eventi sull'istanza: oggi il ruolo Base lo permette a tutti"],
+["","Dove stanno i file dei giochi sul sito (copia nel repo o presi dal repo della festa)"]]},
 {n:"1 · Pulizia repo",c:"#a13d1f",s:0,e:1.5,w:"gennaio – metà febbraio",l:[
-["k","Scegliere la copia di GetInvolved da tenere e portare i commit utili su main"],
-["k","Biglietteria (feature/biglietteria) finita e su main"],
-["","Togliere da git db.sqlite3, __pycache__, frontend/.env"],
-["","Cambiare la password del database dei vecchi commit"],
-["done","Account Issuer Google Wallet approvato"]]},
-{n:"2 · Infrastruttura",c:"#c0561d",s:1,e:3,w:"febbraio – marzo",l:[
-["k","Zona busthorror.com su Cloudflare, tunnel produzione e staging"],
-["","docker-compose e nginx.conf come da proposta"],
-["","Impostazioni di produzione: DEBUG off, host e CSRF dall'env"],
-["","Entrypoint con migrate e collectstatic, gunicorn a 3 worker, /healthz"],
-["k","staging.busthorror.com online con Stripe di test"],
-["","Backup notturno del database e ripristino provato"]]},
+["done","Base scelta (origin/main) e biglietteria di novembre portata sopra"],
+["done","File generati non più tracciati, 19 branch vecchi cancellati"],
+["done","Account Issuer Google Wallet approvato"],
+["k","Cambiare la password che era in chiaro in test_jwt.py (è nella cronologia GitHub)"],
+["k","Rivedere e unire le PR verso main (GetInvolved, ELEFIX, repo della festa)"]]},
+{n:"2 · Istanza ELEFIX",c:"#c0561d",s:1,e:3,w:"febbraio – marzo",l:[
+["done","Manifest elefix.yaml, Dockerfile unico, impostazioni di produzione, pannello su /gestione/"],
+["k","Primo build Docker vero: tag e digest di Node, dimensione dell'immagine"],
+["k","Prodotto getinvolved a catalogo ELEFIX e prima versione con tag"],
+["k","Istanza di staging con pagamenti di test, poi istanza busthorror"],
+["","busthorror.com collegato all'istanza, www compreso"],
+["","Account Stripe dell'organizzatore collegato tramite ELEFIX"],
+["","Add-on Wallet attivo: service account Google, variabili in ELEFIX, primo pass di prova"]]},
 {n:"3 · Funzioni",c:"#d9861a",s:2,e:6,w:"marzo – giugno",l:[
-["k","Programma PR: link personale e codice sconto"],
-["k","Biglietto nostro sempre valido; modulo a parte per il titolo fiscale: cambio con quello del provider o \"titolo battuto\" nello scanner"],
-["","Google Wallet come add-on ELEFIX: classe evento, pass per biglietto, pulsante nelle email"],
-["","Email con PDF: SMTP, SPF e DKIM su busthorror.com"],
+["done","Biglietteria: ordini, pagamenti via ELEFIX, PDF, coda email, rimborsi, statistiche"],
+["done","Acquisto dal sito, pagina d'ordine, i miei biglietti, pulsante Wallet"],
+["done","Scanner offline con \"titolo battuto\", ordini e rimborsi, vendite nel pannello"],
+["done","Programma PR: link, codice sconto, provvigioni, gestione nel pannello"],
+["done","Google Wallet come add-on ELEFIX"],
 ["","Omaggi, accrediti e cassa all'ingresso"],
-["","Pagina vendite per l'organizzatore"],
-["","Home e pagina evento con grafica horror e anteprime social"]]},
+["k","Tema horror di home e pagina evento"],
+["","Regolamento PR e verifica legale delle provvigioni (prestazione occasionale)"]]},
 {n:"4 · Giochi",c:"#6b4c9a",s:3,e:7,w:"aprile – luglio",l:[
-["","La fuga di Zucco ed escape room su busthorror.com/giochi"],
-["","Spegnere zucco.getinvolvd.com ed escape.getinvolvd.com"],
-["","Classifiche con punteggi controllati dal server"],
-["","Obiettivo di comunità"]]},
+["done","Classifiche e cesto della comunità, con controlli dal server"],
+["done","Zucco verificato dal server rigiocando la partita; pronto per le classifiche del sito"],
+["","Zucco ed escape room su busthorror.com/giochi"],
+["","Spegnere zucco.getinvolvd.com ed escape.getinvolvd.com"]]},
 {n:"5 · Pre-lancio",c:"#3f6e5a",s:5,e:8,w:"giugno – agosto",l:[
-["k","Termini, privacy, cookie, politica di rimborso online"],
+["k","Termini, privacy, cookie, rimborsi: bozze pronte, da far rivedere e pubblicare"],
 ["","Piano B: prova dei tempi di cassa con il registratore, numero di casse"],
+["","Test di concorrenza della biglietteria su PostgreSQL"],
 ["k","Test di carico su staging a luglio, con ELEFIX sotto controllo"],
-["","Produzione online, webhook Stripe live provato"],
-["","Niente deploy nelle 24 ore prima dell'apertura"]]},
+["","Produzione online, primo pagamento vero provato"],
+["","Niente aggiornamenti dell'istanza nelle 24 ore prima dell'apertura"]]},
 {n:"6 · Vendite",c:"#2f5d8a",s:8,e:10,w:"settembre – ottobre",l:[
 ["k","Apertura early bird, poi prevendite a fasce"],
 ["","Controllo vendite e capienza ogni giorno"],
-["","Niente deploy nella settimana della festa"]]},
+["","Niente aggiornamenti nella settimana della festa"]]},
 {n:"7 · Serata e dopo",c:"#8e1b2b",s:9.95,e:11,w:"30–31 ottobre, novembre",l:[
 ["k","Scanner aperti sui telefoni prima delle porte, per l'elenco offline"],
-["","Chi ha accesso al server raggiungibile tutta la sera"],
+["","Chi ha accesso a ELEFIX raggiungibile tutta la sera"],
 ["","Piano B: scontrini battuti contro ingressi scansionati"],
 ["","Dopo: export dati, statistiche, backup finale"]]}];
 const M=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov"];

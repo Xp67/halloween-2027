@@ -73,12 +73,28 @@ Scartati:
 
 | Repo | Branch | Contenuto |
 |---|---|---|
+| GetInvolved | **`integrazione/busthorror`** | **Tutti i branch qui sotto uniti e rivisti.** 301 test del backend (più 117 di concorrenza), 49 + 42 del sito, 14 + 4 del pannello, build verdi. È il branch da cui aprire la PR verso `main` |
 | GetInvolved | `chore/pulizia` | Smette di tracciare `db.sqlite3`, `staticfiles` e `test-results`; tolto lo script con una password in chiaro |
 | GetInvolved | `feat/elefix-prodotto` | Manifest ELEFIX, Dockerfile unico, impostazioni di produzione, `/gestione/`, anteprime social, job in un processo dedicato |
-| GetInvolved | `feat/biglietteria-stripe` | Ordini, pagamenti tramite ELEFIX, coda email, PDF, titolo fiscale, scanner offline (API), rimborsi, client Wallet, statistiche |
+| GetInvolved | `feat/biglietteria-stripe` | Ordini, pagamenti tramite ELEFIX, coda email, PDF, titolo fiscale, API dello scanner, rimborsi, client Wallet, statistiche |
+| GetInvolved | `feat/client-acquisto` | Acquisto dal sito con Payment Element, pagina d'ordine, i miei biglietti, pulsante Wallet, cattura del link PR |
+| GetInvolved | `feat/admin-biglietteria` | Scanner offline a schermo intero, ordini e rimborsi, vendite, collegamento Stripe tramite ELEFIX |
+| GetInvolved | `feat/programma-pr` | Codici e link dei PR, sconti, provvigioni con storno, area PR nel sito, gestione nel pannello |
 | GetInvolved | `feat/giochi-classifiche` | Partite con token firmato, controlli anti-imbroglio, classifiche, cesto della comunità, SDK per i giochi |
-| GetInvolved | `integrazione/busthorror` | I quattro branch sopra uniti: 165 test superati, build verdi |
+| GetInvolved | `feat/giochi-verifica-zucco` | Il server rigioca le partite di Zucco con `sim.js` |
 | ELEFIX | `feat/addon-google-wallet` | Add-on Google Wallet (v0.61.0), 32 test |
+| Halloween 2027 | `feat/zucco-sito` | Zucco usa partite e classifiche del sito quando gira lì; su `zucco.getinvolvd.com` resta tutto com'è |
+
+Nell'integrazione la revisione ha corretto:
+- biglietti emessi anche con un pagamento inferiore al totale;
+- tentativi di login senza limiti;
+- posti bloccabili con molti ordini non pagati;
+- esiti di pagamento persi se il processo si ferma a metà;
+- PDF di biglietti annullati ancora scaricabili;
+- formule nel CSV dei pagamenti PR;
+- classifica PR che mostrava gli eventi in bozza.
+
+I problemi minori ancora da valutare sono in `docs/ELEFIX.md` di GetInvolved, sezione "Noti, da valutare".
 
 La copia di GetInvolved in `C:\Users\marco\GetInvolved` era ferma al 19 dicembre 2025 (`f7f7a71a`), molto indietro rispetto a GitHub. La biglietteria di novembre, scritta su quella base, è salvata nel commit locale `25aceb94` del branch `feature/biglietteria` ed è stata portata sui branch qui sopra. I 19 branch vecchi (codex, jules) già contenuti in `main` sono stati cancellati da GitHub.
 
@@ -107,8 +123,10 @@ Il momento critico è l'apertura dell'early bird: molti accessi in pochi minuti.
 - [x] Titolo fiscale: piano A o B (2026-12-26)
 - [x] Repo GetInvolved: base scelta (`origin/main`), file generati non più tracciati, branch vecchi cancellati
 - [x] Prodotto ELEFIX, biglietteria, giochi e add-on Wallet sui loro branch
-- [ ] Interfaccia d'acquisto, pannello organizzatore (scanner, rimborsi, vendite, collegamento Stripe) e programma PR
-- [ ] PR verso `main` riviste e unite (GetInvolved ed ELEFIX)
+- [x] Interfaccia d'acquisto, pannello organizzatore (scanner, rimborsi, vendite, collegamento Stripe) e programma PR
+- [ ] **Decidere chi può creare eventi sull'istanza**: oggi il ruolo `Base`, che ha chiunque si registri, ha `events.create`. Senza cambiarlo, un cliente qualsiasi potrebbe creare eventi e incassarli sul conto Stripe dell'istanza
+- [ ] Decidere dove stanno i file dei giochi sul sito (proposte nel README di Zucco)
+- [ ] PR verso `main` riviste e unite: GetInvolved da `integrazione/busthorror`, ELEFIX da `feat/addon-google-wallet`, repo della festa da `docs/sito-busthorror` e `feat/zucco-sito`
 - [ ] **Cambiare la password che era in chiaro in `backend/test_jwt.py`**: è nella cronologia del repo su GitHub
 - [ ] Prima build Docker provata (non ancora fatta: Docker era spento)
 - [ ] Prodotto `getinvolved` creato a catalogo su ELEFIX e prima versione con tag
@@ -119,5 +137,6 @@ Il momento critico è l'apertura dell'early bird: molti accessi in pochi minuti.
 - [ ] Provider SIAE scelto entro marzo 2027, oppure piano B confermato ([ricerca](../05_Biglietteria/ricerca-provider-titoli-api.md))
 - [ ] Test di concorrenza rilanciati su PostgreSQL
 - [ ] Tema horror delle pagine pubbliche
-- [ ] Giochi collegati alle classifiche del sito
+- [x] Zucco pronto per le classifiche del sito, con verifica lato server
+- [ ] Giochi pubblicati su `busthorror.com/giochi/`
 - [ ] Test di carico su staging (luglio 2027)
