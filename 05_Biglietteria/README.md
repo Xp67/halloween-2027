@@ -25,6 +25,7 @@ Cosa comporta per il sito:
 - **Piano B:** lo scanner segna per ogni biglietto anche "titolo battuto", così a fine serata il numero di scontrini torna con quello degli ingressi.
 - **Piano B, ingresso:** battere uno scontrino per persona rallenta la fila. Servono più casse o registratori in parallelo, da provare con un test sui tempi prima della serata.
 - **Scadenza per il piano A:** il provider va scelto entro marzo 2027, prima di chiudere le funzioni della biglietteria. Altrimenti si va con il piano B.
+- **Ricerca dei provider** (2026-12-26): [ricerca-provider-titoli-api.md](ricerca-provider-titoli-api.md), con tabella, raccomandazione e modello di email.
 
 > Nota originale, per contesto. In Italia i biglietti delle serate danzanti e di intrattenimento sono "titoli di accesso" fiscali. Di norma vanno emessi da un **sistema di biglietteria automatizzata** approvato (con carta di attivazione SIAE) e comunicati all'Agenzia delle Entrate. Un QR generato dal nostro sito, da solo, potrebbe **non** essere un titolo valido. Le strade possibili:
 >

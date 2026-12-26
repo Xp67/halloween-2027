@@ -1,6 +1,8 @@
 # 15 · Sito e Infrastruttura
 
-Dove e come gira il sito (biglietti, PR, giochi). *Proposta del 2026-11-04, da confermare.*
+Dove e come gira il sito (biglietti, PR, giochi).
+
+> **Decisione del 2026-12-26: GetInvolved diventa un prodotto a catalogo ELEFIX** (manifest `elefix.yaml`, come Airlance) e **`busthorror.com` gira come istanza ELEFIX** con dominio personalizzato. Dominio, HTTPS, backup e deploy li gestisce ELEFIX, secondo `docs/PRODUCT_INTEGRATION_GUIDE.md` e `docs/RUNTIME_CONTRACT.md` del repo ELEFIX. Google Wallet è un add-on ELEFIX. Le sezioni più sotto su tunnel Cloudflare dedicato, compose dedicato e deploy a `git pull` (proposta del 2026-11-04) sono **archiviate**: restano solo come riferimento finché non vengono riscritte sul modello ELEFIX.
 
 ## Decisione
 
