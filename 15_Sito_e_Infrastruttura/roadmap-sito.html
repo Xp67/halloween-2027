@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap del sito busthorror.com</title>
+<meta name="claude:search" content="Roadmap grafica degli step per costruire il sito di una festa di Halloween: biglietteria, infrastruttura, giochi e lancio. Mostra un diagramma del percorso critico, una timeline a barre per mese e l'elenco delle attività per fase. Tema scuro horror con colori sangue e zucca. È un piano di progetto, un Gantt semplificato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ede3,#140a0c);--band:light-dark(#6e1420,#2a0e13);--card:light-dark(#fffaf2,#1f1114);--ink:light-dark(#1d1012,#f1e6d8);--mut:light-dark(#6b5a55,#b7a59b);--acc:#e2621b;--line:light-dark(#dccfc0,#3b2328)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#f6e9da;padding:36px 0 30px}
+h1{font:400 clamp(36px,6vw,56px)/1.05 Creepster,Inter,cursive;margin:0 0 10px;letter-spacing:.5px}
+header p{margin:0;max-width:68ch;color:#e8d3c4}
+header b{color:#ffb07a}
+h2{font-size:24px;line-height:1.2;margin:40px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px;max-width:70ch}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+.gantt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.months,.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.mh{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));font-size:13px;color:var(--mut)}
+.mh span{border-left:1px solid var(--line);padding-left:4px}
+.row{padding:7px 0;border-top:1px solid var(--line)}
+.row .n{font-weight:600;font-size:14px}
+.track{position:relative;height:24px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/11 - 1px),var(--line) calc(100%/11 - 1px),var(--line) calc(100%/11))}
+.bar{position:absolute;top:3px;height:18px;border-radius:5px;background:var(--c);font-size:12px;color:#fff;padding:0 6px;white-space:nowrap;overflow:hidden;line-height:18px}
+.ms{position:absolute;top:-2px;width:3px;height:28px;background:var(--acc)}
+.phases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ph h3{margin:0 0 2px;font-size:18px;display:flex;gap:10px;align-items:center}
+.ph h3 i{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+.ph .when{color:var(--mut);font-size:14px;margin-bottom:8px}
+.ph ul{margin:0;padding-left:20px}
+.ph li{margin:3px 0}
+.ph li.k::marker{color:var(--acc)}
+.ph li.k{font-weight:600}
+.ph li.done{color:var(--mut);text-decoration:line-through}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-size:14px}
+@media(max-width:600px){.months,.row{grid-template-columns:minmax(0,96px) minmax(0,1fr)}.row .n{font-size:12px}.bar{font-size:0}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>busthorror.com</h1>
+<p>Gli step per portare il sito della festa online in tempo per l'<b>apertura dell'early bird a settembre 2027</b> e per la <b>serata del 30–31 ottobre</b>. Sul titolo fiscale la strada è decisa: provider certificato via API se si trova entro marzo, altrimenti scontrino battuto con il registratore all'ingresso. In tutti e due i casi il nostro biglietto vale da solo.</p>
+</div></header>
+
+<main class="w">
+<h2>Il percorso critico</h2>
+<p class="sub">Ogni freccia è un "serve prima". In arancio la catena che, se slitta, fa slittare la vendita.</p>
+<figure>
+<svg viewBox="0 0 1000 330" role="img" aria-label="Percorso critico: scelta del provider SIAE e pulizia del repo portano all'infrastruttura, poi alle funzioni mancanti, allo staging, ai test di carico e all'apertura vendite. L'add-on Google Wallet di ELEFIX corre in parallelo.">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2621b"/></marker>
+</defs>
+<g font-family="Inter,sans-serif" font-size="13" text-anchor="middle" fill="currentColor">
+<!-- nodi -->
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="10" y="40" width="150" height="56" rx="8" stroke="#e2621b" stroke-width="2.5"/>
+<rect x="10" y="140" width="150" height="56" rx="8"/>
+<rect x="10" y="240" width="150" height="56" rx="8" stroke-dasharray="5 4"/>
+<rect x="215" y="90" width="150" height="56" rx="8" stroke="#e2621b" stroke-width="2.5"/>
+<rect x="420" y="90" width="150" height="56" rx="8" stroke="#e2621b" stroke-width="2.5"/>
+<rect x="420" y="200" width="150" height="56" rx="8"/>
+<rect x="625" y="90" width="150" height="56" rx="8" stroke="#e2621b" stroke-width="2.5"/>
+<rect x="830" y="40" width="160" height="56" rx="8" stroke="#e2621b" stroke-width="2.5"/>
+<rect x="830" y="150" width="160" height="56" rx="8"/>
+<rect x="830" y="250" width="160" height="56" rx="8"/>
+</g>
+<text x="85" y="64" font-weight="700">Provider SIAE?</text><text x="85" y="82">entro marzo</text>
+<text x="85" y="164" font-weight="700">Pulizia repo</text><text x="85" y="182">una copia, su main</text>
+<text x="85" y="264" font-weight="700">Google Wallet</text><text x="85" y="282">add-on ELEFIX</text>
+<text x="290" y="114" font-weight="700">Infrastruttura</text><text x="290" y="132">tunnel, compose</text>
+<text x="495" y="114" font-weight="700">Funzioni</text><text x="495" y="132">PR, cassa, email</text>
+<text x="495" y="224" font-weight="700">Giochi</text><text x="495" y="242">su /giochi</text>
+<text x="700" y="114" font-weight="700">Staging + test</text><text x="700" y="132">carico a luglio</text>
+<text x="910" y="64" font-weight="700">Early bird</text><text x="910" y="82">settembre</text>
+<text x="910" y="174" font-weight="700">Legale online</text><text x="910" y="192">T&amp;C, privacy</text>
+<text x="910" y="274" font-weight="700">Serata</text><text x="910" y="292">30–31 ottobre</text>
+<!-- frecce -->
+<g fill="none" stroke-width="1.6">
+<path d="M160 68 C190 68 190 110 213 112" stroke="#e2621b" marker-end="url(#b)"/>
+<path d="M160 168 C190 168 190 128 213 126" stroke="currentColor" marker-end="url(#a)"/>
+<line x1="365" y1="118" x2="418" y2="118" stroke="#e2621b" marker-end="url(#b)"/>
+<path d="M365 130 C390 150 395 228 418 228" stroke="currentColor" marker-end="url(#a)"/>
+<line x1="570" y1="118" x2="623" y2="118" stroke="#e2621b" marker-end="url(#b)"/>
+<path d="M570 228 C600 228 600 140 623 136" stroke="currentColor" marker-end="url(#a)"/>
+<path d="M160 268 C300 300 400 300 480 256" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<path d="M775 110 C800 100 805 72 828 70" stroke="#e2621b" marker-end="url(#b)"/>
+<line x1="910" y1="150" x2="910" y2="99" stroke="currentColor" marker-end="url(#a)"/>
+<line x1="910" y1="99" x2="910" y2="247" stroke="currentColor" stroke-opacity="0"/>
+<path d="M990 68 C1010 120 1010 240 992 276" stroke="currentColor" marker-end="url(#a)"/>
+</g>
+<text x="308" y="300" font-size="12" fill="currentColor">Issuer già approvato</text>
+<text x="192" y="58" font-size="12" text-anchor="start">A o B</text>
+</g>
+</svg>
+<figcaption>Google Wallet corre in parallelo: l'Issuer è già approvato e l'integrazione arriva come add-on di ELEFIX.</figcaption>
+</figure>
+
+<h2>Timeline 2027</h2>
+<p class="sub">Barre per fase, da gennaio a novembre. Le linee arancio sono le scadenze che non si spostano.</p>
+<div class="gantt" id="g"></div>
+
+<h2>Gli step, fase per fase</h2>
+<p class="sub">In grassetto con il punto arancio gli step che bloccano la fase successiva. Barrati quelli già fatti.</p>
+<div class="phases" id="p"></div>
+<p class="note">Tratto da 15_Sito_e_Infrastruttura e 05_Biglietteria, aggiornato al 26 dicembre 2026 (decisione SIAE inclusa). I mesi sono una proposta.</p>
+</main>
+
+<footer><div class="w">Sito su GetInvolved (Django, React, PostgreSQL) dietro un tunnel Cloudflare suo, a parte da ELEFIX. Deploy a <code>git pull</code>.</div></footer>
+
+<script>
+{
+const P=[
+{n:"0 · Decisioni",c:"#8e1b2b",s:0,e:1,w:"gennaio 2027",l:[
+["done","Titolo fiscale: piano A provider via API, piano B registratore all'ingresso"],
+["k","Cercare il provider SIAE con API (entro marzo, se no piano B)"],
+["k","Data della festa (30 o 31 ottobre)"],
+["done","Dominio: busthorror.com"],
+["","Pagine pubbliche: Django o SPA con meta Open Graph"],
+["","Login: sessione con cookie o JWT"],
+["","Grafica: tema Material UI horror o CSS proprio"]]},
+{n:"1 · Pulizia repo",c:"#a13d1f",s:0,e:1.5,w:"gennaio – metà febbraio",l:[
+["k","Scegliere la copia di GetInvolved da tenere e portare i commit utili su main"],
+["k","Biglietteria (feature/biglietteria) finita e su main"],
+["","Togliere da git db.sqlite3, __pycache__, frontend/.env"],
+["","Cambiare la password del database dei vecchi commit"],
+["done","Account Issuer Google Wallet approvato"]]},
+{n:"2 · Infrastruttura",c:"#c0561d",s:1,e:3,w:"febbraio – marzo",l:[
+["k","Zona busthorror.com su Cloudflare, tunnel produzione e staging"],
+["","docker-compose e nginx.conf come da proposta"],
+["","Impostazioni di produzione: DEBUG off, host e CSRF dall'env"],
+["","Entrypoint con migrate e collectstatic, gunicorn a 3 worker, /healthz"],
+["k","staging.busthorror.com online con Stripe di test"],
+["","Backup notturno del database e ripristino provato"]]},
+{n:"3 · Funzioni",c:"#d9861a",s:2,e:6,w:"marzo – giugno",l:[
+["k","Programma PR: link personale e codice sconto"],
+["k","Biglietto nostro sempre valido; modulo a parte per il titolo fiscale: cambio con quello del provider o \"titolo battuto\" nello scanner"],
+["","Google Wallet come add-on ELEFIX: classe evento, pass per biglietto, pulsante nelle email"],
+["","Email con PDF: SMTP, SPF e DKIM su busthorror.com"],
+["","Omaggi, accrediti e cassa all'ingresso"],
+["","Pagina vendite per l'organizzatore"],
+["","Home e pagina evento con grafica horror e anteprime social"]]},
+{n:"4 · Giochi",c:"#6b4c9a",s:3,e:7,w:"aprile – luglio",l:[
+["","La fuga di Zucco ed escape room su busthorror.com/giochi"],
+["","Spegnere zucco.getinvolvd.com ed escape.getinvolvd.com"],
+["","Classifiche con punteggi controllati dal server"],
+["","Obiettivo di comunità"]]},
+{n:"5 · Pre-lancio",c:"#3f6e5a",s:5,e:8,w:"giugno – agosto",l:[
+["k","Termini, privacy, cookie, politica di rimborso online"],
+["","Piano B: prova dei tempi di cassa con il registratore, numero di casse"],
+["k","Test di carico su staging a luglio, con ELEFIX sotto controllo"],
+["","Produzione online, webhook Stripe live provato"],
+["","Niente deploy nelle 24 ore prima dell'apertura"]]},
+{n:"6 · Vendite",c:"#2f5d8a",s:8,e:10,w:"settembre – ottobre",l:[
+["k","Apertura early bird, poi prevendite a fasce"],
+["","Controllo vendite e capienza ogni giorno"],
+["","Niente deploy nella settimana della festa"]]},
+{n:"7 · Serata e dopo",c:"#8e1b2b",s:9.95,e:11,w:"30–31 ottobre, novembre",l:[
+["k","Scanner aperti sui telefoni prima delle porte, per l'elenco offline"],
+["","Chi ha accesso al server raggiungibile tutta la sera"],
+["","Piano B: scontrini battuti contro ingressi scansionati"],
+["","Dopo: export dati, statistiche, backup finale"]]}];
+const M=["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov"];
+const S=[[8,"early bird"],[9.97,"festa"]];
+const pc=x=>(x/11*100).toFixed(2)+"%";
+document.getElementById("g").innerHTML=
+`<div class="months"><span></span><div class="mh">${M.map(m=>`<span>${m}</span>`).join("")}</div></div>`+
+P.map(p=>`<div class="row"><span class="n">${p.n}</span><div class="track">${S.map(s=>`<i class="ms" style="left:${pc(s[0])}" title="${s[1]}"></i>`).join("")}<span class="bar" style="--c:${p.c};left:${pc(p.s)};width:${pc(p.e-p.s)}">${p.w}</span></div></div>`).join("");
+document.getElementById("p").innerHTML=P.map(p=>`<section class="ph" style="--c:${p.c}"><h3><i></i>${p.n}</h3><div class="when">${p.w}</div><ul>${p.l.map(([k,t])=>`<li class="${k}">${t}</li>`).join("")}</ul></section>`).join("");
+}
+</script>
+</body>
+</html>

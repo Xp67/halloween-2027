@@ -11,7 +11,22 @@ Come si vendono gli ingressi e come si controllano alla porta.
 - **Android**: pulsante "Aggiungi a Google Wallet".
 - **iPhone**: biglietto in **PDF** (con il QR), niente Apple Wallet.
 
-> ⚠️ **Da verificare subito con il commercialista.** In Italia i biglietti delle serate danzanti e di intrattenimento sono "titoli di accesso" fiscali. Di norma vanno emessi da un **sistema di biglietteria automatizzata** approvato (con carta di attivazione SIAE) e comunicati all'Agenzia delle Entrate. Un QR generato dal nostro sito, da solo, potrebbe **non** essere un titolo valido. Le strade possibili:
+## Decisione: titolo fiscale
+
+*Decisa il 2026-12-26, sentito il commercialista.*
+
+1. **Piano A:** se si trova un **provider certificato che emette i titoli via API**, si usa quello: il nostro sito vende e incassa, il provider emette il titolo fiscale a ogni acquisto.
+2. **Piano B** (va bene secondo il commercialista): si vende online come oggi e il titolo fiscale si emette **in presenza, con il registratore fisico**, quando la persona arriva all'ingresso.
+
+Cosa comporta per il sito:
+- **Il nostro biglietto è sempre valido da solo**, in entrambi i piani: si emette al pagamento confermato da Stripe e apre la porta. Il titolo fiscale è un passaggio in più, che non blocca mai la vendita né l'ingresso.
+- Il backend tiene l'emissione del titolo fiscale separata dal resto, così si passa da A a B cambiando un solo modulo.
+- **Piano A:** dopo l'acquisto il nostro biglietto si **cambia** con quello emesso dal provider (stesso cliente, stesso ingresso). Se il provider non risponde, il nostro biglietto resta valido e il cambio si riprova dopo.
+- **Piano B:** lo scanner segna per ogni biglietto anche "titolo battuto", così a fine serata il numero di scontrini torna con quello degli ingressi.
+- **Piano B, ingresso:** battere uno scontrino per persona rallenta la fila. Servono più casse o registratori in parallelo, da provare con un test sui tempi prima della serata.
+- **Scadenza per il piano A:** il provider va scelto entro marzo 2027, prima di chiudere le funzioni della biglietteria. Altrimenti si va con il piano B.
+
+> Nota originale, per contesto. In Italia i biglietti delle serate danzanti e di intrattenimento sono "titoli di accesso" fiscali. Di norma vanno emessi da un **sistema di biglietteria automatizzata** approvato (con carta di attivazione SIAE) e comunicati all'Agenzia delle Entrate. Un QR generato dal nostro sito, da solo, potrebbe **non** essere un titolo valido. Le strade possibili:
 >
 > 1. Il nostro sito vende e incassa, ma il titolo fiscale lo emette un **sistema certificato** collegato via API (molti operatori di biglietteria lo offrono).
 > 2. Se la festa è in un **club**, il titolo lo emette il sistema del locale e il nostro sito fa da canale di prevendita.
@@ -81,7 +96,8 @@ Commissioni da verificare al momento dell'attivazione e da inserire nel [budget]
 - [x] Pagina "i miei biglietti" o link per scaricarlo di nuovo
 
 **Google Wallet**
-- [ ] Account Issuer su Google Pay & Wallet Console (l'approvazione richiede qualche settimana: chiederla presto)
+- [x] Account Issuer su Google Pay & Wallet Console: già approvato (annotato il 2026-12-26)
+- [ ] L'integrazione Wallet si fa come **add-on di ELEFIX** (deciso il 2026-12-26): GetInvolved non firma i pass da sé, li chiede all'add-on
 - [ ] Progetto Google Cloud con account di servizio e Google Wallet API attiva
 - [ ] Una classe `EventTicketClass` per l'evento e un `EventTicketObject` per biglietto, con lo stesso codice del QR
 - [ ] Pulsante "Aggiungi a Google Wallet" (link con JWT firmato) nell'email e nella pagina di conferma

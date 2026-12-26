@@ -41,14 +41,60 @@ nginx fa da unico ingresso: serve il frontend e passa al backend i percorsi dell
 
 ## Dominio
 
+**Aggiornamento 2026-12-26: abbiamo il dominio `busthorror.com`.** È il dominio della festa: lo vede il pubblico (biglietti, giochi, social). Da fare: aggiungerlo come zona su Cloudflare (stesso account, zona separata da `getinvolvd.com`), così i record di ELEFIX non si toccano.
+
 | | Valore proposto | Note |
 |---|---|---|
-| Sito | `eventi.getinvolvd.com` | Generico: serve anche per eventi futuri. Halloween sta a `eventi.getinvolvd.com/e/<evento>` |
-| Staging | `eventi-staging.getinvolvd.com` | Con chiavi Stripe di test |
-| Dominio della festa (facoltativo) | es. un `.it` dedicato | Si aggiunge dopo come secondo public hostname dello stesso tunnel |
+| Sito della festa | **`busthorror.com`** (+ `www` che reindirizza) | Public hostname del tunnel `getinvolved` → `frontend:80` |
+| Staging | `staging.busthorror.com` | Con chiavi Stripe di test, protetto da Cloudflare Access |
+| Piattaforma generica (facoltativo) | `eventi.getinvolvd.com` | Solo se GetInvolved servirà anche per altri eventi |
+| Giochi | `busthorror.com/giochi/...` | Prendono il posto di `zucco.getinvolvd.com` ed `escape.getinvolvd.com` |
+
+Con `busthorror.com` vanno aggiornati, rispetto al resto di questa pagina: `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `FRONTEND_URL`, il webhook Stripe (`https://busthorror.com/api/stripe/webhook/`) e il mittente delle email (SPF/DKIM su `busthorror.com`, es. `biglietti@busthorror.com`).
 
 - Il sottodominio sta nella stessa zona Cloudflare di `getinvolvd.com`, ma punta al **tunnel nuovo**. Un record specifico (`eventi`) ha la precedenza su un eventuale jolly `*.getinvolvd.com` di ELEFIX.
 - **Da non usare:** `getinvolvd.com` e `www`, che sono il sito vetrina di ELEFIX. Oggi `.env.example` e `docker-compose.yml` di GetInvolved puntano a `getinvolvd.com` e `api.getinvolvd.com`: vanno cambiati.
+
+## Stack decisa (2026-12-26)
+
+Si tiene GetInvolved e lo si sistema, niente riscritture.
+
+| Parte | Scelta |
+|---|---|
+| Backend | Django + DRF + PostgreSQL 16, gunicorn a 3 worker |
+| Area app (acquisto, i miei biglietti, PR, scanner, pannello organizzatore) | React + Vite, Material UI solo qui |
+| Pagine pubbliche (home, evento, giochi) | Stessa SPA ma CSS nostro con tema horror, niente MUI |
+| Anteprime social | Una view Django serve `index.html` con titolo, descrizione e immagine Open Graph giusti per ogni pagina pubblica |
+| Email con PDF | Fuori dal webhook Stripe: tabella "email da inviare" + container `worker` (stesso backend, comando di gestione). Niente Redis né Celery |
+| Titolo fiscale | Modulo a parte nel backend: cambio con il biglietto del provider (piano A) o "titolo battuto" nello scanner (piano B). Il nostro biglietto vale sempre da solo |
+| Giochi | HTML5 Canvas statico servito da nginx su `/giochi/`; classifiche come API Django |
+| Monitoraggio | Sentry (backend e frontend) + controllo esterno su `/healthz` |
+| Infrastruttura | Docker Compose + Cloudflare Tunnel suo, deploy a `git pull` |
+
+Scartati: Next.js o altro rendering lato server (riscrittura del frontend e un server Node in più sulla macchina di ELEFIX); passaggio da JWT a sessioni per ora (funziona, si valuta dopo).
+
+## Studio della stack (iniziato 2026-12-26)
+
+Stack attuale di GetInvolved (`C:\Users\marco\GetInvolved`):
+
+| Livello | Tecnologia | Giudizio |
+|---|---|---|
+| Backend | Django + DRF, JWT (simplejwt), gunicorn, whitenoise | Va bene: admin gratis (rimborsi, accrediti), ORM solido per transazioni sui biglietti |
+| Pagamenti / biglietti | `stripe`, `qrcode`, `reportlab`, `pillow` | Va bene. Manca la libreria per Google Wallet (`google-auth` per firmare i JWT) |
+| Database | PostgreSQL 16 | Va bene: serve il lock per non superare la capienza |
+| Frontend | React 19 + Vite 7 + Material UI 7, axios, react-router 7, jsQR | Funziona, ma MUI ha un look "gestionale": per un sito horror va tematizzato pesantemente |
+| Giochi | HTML5 Canvas statico | Si montano come pagine o cartella statica servita da nginx |
+| Infrastruttura | Docker Compose + Cloudflare Tunnel | Va bene, vedi sopra |
+
+Problemi già visti nel repo: `__pycache__` e `db.sqlite3` tracciati, tanti file modificati senza commit sulla copia in home, due copie divergenti del repo (vedi [modifiche](#modifiche-da-fare-nel-repo-getinvolved)).
+
+**Domande aperte per lo studio**
+
+1. **Una SPA basta?** La home e le pagine evento devono uscire bene su Google e nelle anteprime dei link (Instagram, WhatsApp). Una SPA React mostra una pagina vuota ai crawler. Opzioni: (a) pagine pubbliche renderizzate da Django (template) e React solo per acquisto/area utente/scanner; (b) passare a un framework con SSR (es. Next.js / React Router in modalità framework); (c) tenere la SPA e generare a mano i meta tag Open Graph da nginx/Django. Proposta: **(a) o (c)**, meno lavoro e nessun secondo server Node.
+2. **MUI o CSS proprio?** Per l'estetica horror conviene un tema MUI molto personalizzato o togliere MUI dalle pagine pubbliche.
+3. **Login:** JWT nel browser o sessione Django con cookie `HttpOnly`? Con un solo dominio la sessione è più semplice e più sicura.
+4. ~~**Titolo fiscale SIAE**~~ **Deciso il 2026-12-26** (vedi [05](../05_Biglietteria/README.md#decisione-titolo-fiscale)): provider via API se si trova, altrimenti titolo battuto con registratore fisico all'ingresso. Il backend tiene l'emissione del titolo in un modulo a parte, che cambia tra i due casi.
+5. **Classifiche dei giochi:** servono API anti-imbroglio minime (punteggio firmato o validato lato server).
 
 ## Cartelle sul server
 
@@ -166,6 +212,12 @@ Da fare quando la biglietteria (branch `feature/biglietteria`, ancora senza comm
 | 8 | Cambiare la password del database usata nei vecchi commit | `backend/.env` con `DB_PASSWORD` è nella cronologia del repo |
 | 9 | README nello stile c4shopper (sotto) + `docs/DEPLOY.md` | Comandi da copiare e incollare |
 
+**Stato trovato il 2026-12-26 (pulizia repo):**
+- `origin/main` su GitHub (aprile 2026) è molto più avanti della copia in home: due frontend separati in TypeScript (`admin/` per l'organizzatore, `client/` per chi compra) + `shared/`, ruoli e permessi, affiliazioni (base del programma PR), check-in, fasce di biglietti con date di vendita, onboarding. **Manca Stripe**: niente pagamento, webhook, PDF né email.
+- La biglietteria del 2026-11-03 (Stripe, webhook, PDF, email, scanner offline, rimborsi) è stata scritta sulla base vecchia di dicembre 2025 (`f7f7a71a`, frontend unico `frontend/`). Salvata come commit locale `25aceb94` sul branch `feature/biglietteria` della copia in home, non ancora su GitHub.
+- La copia `Desktop\Progetti\GetInvolved` è pulita e i suoi commit sono già tutti in `origin/main`: si può eliminare.
+- Su GitHub ci sono ~25 branch vecchi (codex, jules) da sfoltire.
+
 C'è anche una seconda copia del repo in `Desktop\Progetti\GetInvolved` (febbraio 2026) con commit che non sono in quella della home (`graphic changes`, `Refine EventEdit layout…`). Prima del primo deploy va deciso quale tenere, e i commit utili vanno portati su `main`.
 
 ## README stile c4shopper (proposta)
@@ -258,7 +310,7 @@ curl -sI https://eventi.getinvolvd.com/healthz
 | Cloudflare | Tunnel dedicato, HTTPS, cache dei file statici | Stesso account e zona di ELEFIX, tunnel diverso |
 | Stripe | Pagamenti | Account live, webhook, chiavi solo nel `.env` |
 | SMTP transazionale (es. Brevo, Postmark, Amazon SES) | Email con i biglietti | Mittente su `getinvolvd.com`: aggiungere SPF/DKIM in Cloudflare **senza toccare** i record che usa ELEFIX |
-| Google Wallet API | Pulsante "Aggiungi a Google Wallet" | Chiave del service account in `secrets/`, mai nel repo |
+| Google Wallet API | Pulsante "Aggiungi a Google Wallet" | Issuer già approvato. Si integra come **add-on di ELEFIX** (2026-12-26): la chiave del service account sta lì, non in GetInvolved. Da definire come GetInvolved chiama l'add-on e cosa succede se ELEFIX è giù |
 
 ## Backup
 
@@ -285,7 +337,9 @@ Il momento critico è l'apertura dell'early bird: molti accessi in pochi minuti.
 
 ## Checklist
 
-- [ ] Scelto il dominio (proposta: `eventi.getinvolvd.com`)
+- [x] Dominio: `busthorror.com` (2026-12-26)
+- [ ] `busthorror.com` aggiunto come zona su Cloudflare
+- [ ] Risolte le domande aperte dello [studio della stack](#studio-della-stack-iniziato-2026-12-26)
 - [ ] Scelta la copia del repo da tenere, commit utili portati su `main`
 - [ ] Biglietteria finita e su `main`
 - [ ] Modifiche 1-9 fatte nel repo

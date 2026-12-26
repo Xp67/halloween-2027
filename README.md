@@ -2,6 +2,10 @@
 
 Festa di Halloween a scopo di lucro. Questa cartella raccoglie tutta l'organizzazione, divisa per macrosezione.
 
+## Dominio
+
+- **`busthorror.com`**: dominio della festa, già nostro (annotato il 2026-12-26). Sito, biglietti e giochi stanno qui. Dettagli in [15_Sito_e_Infrastruttura](15_Sito_e_Infrastruttura/README.md#dominio).
+
 ## Date chiave
 
 - **Sabato 30 ottobre 2027**: serata classica del weekend.
