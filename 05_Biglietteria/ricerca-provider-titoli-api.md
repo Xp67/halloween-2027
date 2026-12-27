@@ -64,11 +64,11 @@ Ordine dei tempi: mandare le email a **gennaio 2027**, raccogliere le offerte en
 
 ## Modello di email
 
-> **Oggetto:** Emissione titoli di accesso via API per biglietti venduti sul nostro sito, evento 30/31 ottobre 2027
+> **Oggetto:** Emissione titoli di accesso via API per biglietti venduti sul nostro sito, evento 31 ottobre 2027
 >
 > Buongiorno,
 >
-> organizziamo una festa di Halloween a pagamento il [30 o 31] ottobre 2027 in [CITTÀ], con una capienza prevista di [N] persone. Vendiamo i biglietti da un sito nostro (`busthorror.com`): il cliente paga con Stripe e riceve un biglietto con QR, in PDF e su Google Wallet.
+> organizziamo una festa di Halloween a pagamento il 31 ottobre 2027 in [CITTÀ], con una capienza prevista di [N] persone. Vendiamo i biglietti da un sito nostro (`busthorror.com`): il cliente paga con Stripe e riceve un biglietto con QR, in PDF e su Google Wallet.
 >
 > Cerchiamo un sistema di biglietteria automatizzata idoneo che **emetta il titolo di accesso fiscale a ogni vendita fatta sul nostro sito**, tramite API o web service, senza far passare il cliente dalla vostra piattaforma. Vorremmo sapere:
 >

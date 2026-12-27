@@ -6,12 +6,9 @@ Festa di Halloween a scopo di lucro. Questa cartella raccoglie tutta l'organizza
 
 - **`busthorror.com`**: dominio della festa, già nostro (annotato il 2026-12-26). Sito, biglietti e giochi stanno qui. Dettagli in [15_Sito_e_Infrastruttura](15_Sito_e_Infrastruttura/README.md#domini).
 
-## Date chiave
+## Data
 
-- **Sabato 30 ottobre 2027**: serata classica del weekend.
-- **Domenica 31 ottobre 2027**: notte di Halloween vera. Lunedì 1 novembre è festivo (Ognissanti), quindi è una sera prefestiva a tutti gli effetti.
-
-Conviene scegliere la data entro gennaio 2027: da lei dipendono la location e gli artisti.
+- **Domenica 31 ottobre 2027**, confermata il 2026-12-27. È la notte di Halloween vera e una sera prefestiva: lunedì 1 novembre è festivo (Ognissanti).
 
 ## Macrosezioni
 

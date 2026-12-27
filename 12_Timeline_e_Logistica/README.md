@@ -36,7 +36,7 @@ Il cronoprogramma generale e l'organizzazione del giorno della festa.
 | | Briefing dello staff | 10 |
 | | Prova generale della scansione dei biglietti | 05, 10 |
 | | Countdown sui social | 06 |
-| **30/31 ottobre 2027** | **LA FESTA** | tutte |
+| **Domenica 31 ottobre 2027** | **LA FESTA** | tutte |
 | **Novembre 2027** | Rendiconto e chiusura conti | 13 |
 
 ## Il giorno della festa

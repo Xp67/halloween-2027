@@ -7,6 +7,7 @@ Dove e come gira il sito della festa (biglietti, PR, giochi). Roadmap grafica: [
 *Decisa il 2026-12-26.*
 
 - Il sito è **GetInvolved** (`github.com/Xp67/GetInvolved`), che diventa un **prodotto a catalogo ELEFIX**, come Airlance.
+- **Un solo evento per sito** (precisato il 2026-12-27). GetInvolved era nata come vetrina dove chiunque creava e pubblicava eventi. La stiamo riconvertendo: ogni istanza vende i biglietti di un solo evento, la festa del 31 ottobre 2027, e ha parti che esistono solo lì (giochi con classifiche, programma PR, pagine e grafica della festa). Gli eventi li crea solo l'admin.
 - **`busthorror.com` è un'istanza ELEFIX.** Ha un container con l'immagine di GetInvolved, Postgres e Redis suoi, un volume per gli upload e il dominio personalizzato collegato da ELEFIX.
 - Dominio, HTTPS, backup del database e aggiornamenti li gestisce ELEFIX. Riferimenti tecnici:
   - `docs/ELEFIX.md` nel repo GetInvolved;
@@ -73,7 +74,7 @@ Scartati:
 
 | Repo | Branch | Contenuto |
 |---|---|---|
-| GetInvolved | **`integrazione/busthorror`** | **Tutti i branch qui sotto uniti e rivisti.** 301 test del backend (più 117 di concorrenza), 49 + 42 del sito, 14 + 4 del pannello, build verdi. È il branch da cui aprire la PR verso `main` |
+| GetInvolved | **`integrazione/busthorror`** | **Tutti i branch qui sotto uniti e rivisti.** 304 test del backend (più 117 di concorrenza), 49 + 42 del sito, 14 + 4 del pannello, build verdi. È il branch da cui aprire la PR verso `main` |
 | GetInvolved | `chore/pulizia` | Smette di tracciare `db.sqlite3`, `staticfiles` e `test-results`; tolto lo script con una password in chiaro |
 | GetInvolved | `feat/elefix-prodotto` | Manifest ELEFIX, Dockerfile unico, impostazioni di produzione, `/gestione/`, anteprime social, job in un processo dedicato |
 | GetInvolved | `feat/biglietteria-stripe` | Ordini, pagamenti tramite ELEFIX, coda email, PDF, titolo fiscale, API dello scanner, rimborsi, client Wallet, statistiche |
@@ -124,7 +125,8 @@ Il momento critico è l'apertura dell'early bird: molti accessi in pochi minuti.
 - [x] Repo GetInvolved: base scelta (`origin/main`), file generati non più tracciati, branch vecchi cancellati
 - [x] Prodotto ELEFIX, biglietteria, giochi e add-on Wallet sui loro branch
 - [x] Interfaccia d'acquisto, pannello organizzatore (scanner, rimborsi, vendite, collegamento Stripe) e programma PR
-- [ ] **Decidere chi può creare eventi sull'istanza**: oggi il ruolo `Base`, che ha chiunque si registri, ha `events.create`. Senza cambiarlo, un cliente qualsiasi potrebbe creare eventi e incassarli sul conto Stripe dell'istanza
+- [x] Chi può creare eventi: solo gli admin (2026-12-27). Il ruolo `Base` di chi si registra non ha più `events.create`, `events.edit_own` e `events.delete_own` (GetInvolved `578ef106`, migrazione `api` 0018)
+- [ ] Convertire i resti della vetrina multi-evento: la home elenca gli eventi pubblici invece di essere la pagina della festa, l'onboarding chiede la città "per consigliarti eventi vicino a te", `/event/:id` e `/api/event/public/` ragionano ancora su più eventi. Elenco nel README di GetInvolved
 - [ ] Decidere dove stanno i file dei giochi sul sito (proposte nel README di Zucco)
 - [ ] PR verso `main` riviste e unite: GetInvolved da `integrazione/busthorror`, ELEFIX da `feat/addon-google-wallet`, repo della festa da `docs/sito-busthorror` e `feat/zucco-sito`
 - [ ] **Cambiare la password che era in chiaro in `backend/test_jwt.py`**: è nella cronologia del repo su GitHub

@@ -13,7 +13,7 @@ I biglietti sono venduti da [RAGIONE SOCIALE], con sede in [SEDE], P.IVA [P.IVA]
 
 ## 2. Oggetto
 
-Questi termini regolano l'acquisto dei biglietti per l'evento "[NOME EVENTO]" del [30/31] ottobre 2027, presso [LUOGO], [INDIRIZZO] (di seguito "Evento"). Il biglietto dà diritto a un ingresso all'Evento, per la fascia e la tipologia indicate.
+Questi termini regolano l'acquisto dei biglietti per l'evento "[NOME EVENTO]" del 31 ottobre 2027, presso [LUOGO], [INDIRIZZO] (di seguito "Evento"). Il biglietto dà diritto a un ingresso all'Evento, per la fascia e la tipologia indicate.
 
 Acquistando un biglietto il cliente accetta questi termini, la [politica di rimborso e cambio nome](rimborsi-e-cambio-nome.md) e il regolamento dell'Evento.
 
