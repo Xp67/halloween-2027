@@ -53,6 +53,7 @@ footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-
 </div></header>
 
 <main class="w">
+<p class="sub" style="margin-top:22px">In fondo alla pagina: <a href="#schermate" style="color:var(--acc)">i mockup di tutte le schermate</a>.</p>
 <h2>Il percorso critico</h2>
 <p class="sub">Ogni freccia è un "serve prima". In arancio la catena che, se slitta, fa slittare la vendita.</p>
 <figure>
@@ -114,6 +115,317 @@ footer{margin-top:48px;background:var(--band);color:#e8d3c4;padding:22px 0;font-
 <p class="sub">In grassetto con il punto arancio gli step che bloccano la fase successiva. Barrati quelli già fatti.</p>
 <div class="phases" id="p"></div>
 <p class="note">Tratto da 15_Sito_e_Infrastruttura e 05_Biglietteria, aggiornato al 26 dicembre 2026, a fine giornata di lavoro. I mesi sono una proposta.</p>
+<!-- MOCKUP:INIZIO -->
+<style>
+.mk{--hb:#0d0607;--hc:#1c0d10;--hl:#3a1d22;--ht:#f3e6d6;--hm:#c2aea2;--hr:#b3162b;--ho:#f07a2a;--ok:#2f9e5a;--ko:#c62f2f}
+.mk h3{font-size:19px;margin:30px 0 4px}
+.mk .lead{color:var(--mut);margin:0 0 16px;max-width:75ch;font-size:15px}
+.mk .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,292px),1fr));gap:22px;align-items:start}
+.mk .shot figcaption{margin:8px 2px 0;font-size:14px;color:var(--mut)}
+.mk .shot figcaption b{color:var(--ink)}
+.mk .shot{margin:0;padding:0;background:none;border:0}
+.ph-f{background:var(--hb);color:var(--ht);border:8px solid #2b2b2e;border-radius:30px;overflow:hidden;font:13px/1.45 Inter,system-ui,sans-serif;max-width:300px;margin:0 auto}
+.ph-f .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--hl);position:static;height:auto;background:none;border-radius:0;font-size:13px;color:var(--ht);line-height:1.4;white-space:normal}
+.logo{font:400 20px/1 Creepster,cursive;color:var(--ho);letter-spacing:.5px}
+.ph-f .in{padding:14px}
+.hero{height:150px;background:radial-gradient(circle at 70% 30%,#f07a2a55,transparent 45%),linear-gradient(#2a0b10,#0d0607);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;border-bottom:1px solid var(--hl)}
+.hero .t{font:400 30px/1 Creepster,cursive;color:#fff}
+.hero .d{color:#ffc79b;font-weight:600;margin-top:6px}
+.btn{display:block;text-align:center;background:var(--hr);color:#fff;border-radius:10px;padding:11px;font-weight:700;margin-top:10px;border:0;width:100%;font:700 14px Inter,sans-serif}
+.btn.o{background:transparent;border:1px solid var(--hl);color:var(--ht)}
+.btn.k{background:#000;color:#fff}
+.box{background:var(--hc);border:1px solid var(--hl);border-radius:10px;padding:10px 12px;margin-top:10px}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mu{color:var(--hm);font-size:12px}
+.pill{display:inline-block;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;background:var(--hl);color:var(--ht)}
+.pill.on{background:var(--ho);color:#1b0a00}
+.pill.g{background:#1d4a2e;color:#bdf0cf}
+.pill.r{background:#5a1414;color:#ffc9c9}
+.qty{display:flex;align-items:center;gap:8px}
+.qty span{width:26px;height:26px;border:1px solid var(--hl);border-radius:7px;display:grid;place-items:center;font-weight:700}
+.fld{border:1px solid var(--hl);border-radius:8px;padding:9px 10px;color:var(--hm);margin-top:6px;background:#140a0c}
+.lab{font-size:12px;font-weight:600;margin-top:10px;display:block}
+.qr{width:92px;height:92px;background:#fff;border-radius:6px;padding:6px;flex:none}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lb li{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hl)}
+.lb{list-style:none;margin:6px 0 0;padding:0}
+.meter{height:10px;border-radius:99px;background:var(--hl);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--hr),var(--ho))}
+.cam{height:230px;background:repeating-linear-gradient(45deg,#1a1a1a 0 10px,#222 10px 20px);display:grid;place-items:center;position:relative}
+.cam i{width:150px;height:150px;border:3px solid var(--ho);border-radius:16px}
+.res{padding:16px;text-align:center}
+.res .big{font-size:22px;font-weight:800;margin:4px 0}
+/* pannello */
+.dk{background:#f6f3ef;color:#1d1a19;border:1px solid var(--line);border-radius:12px;overflow:hidden;font:13px/1.45 Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap}
+.dk .side{flex:1 1 170px;max-width:200px;background:#1f1416;color:#eadbd0;padding:14px}
+.dk .side b{display:block;font:400 18px/1 Creepster,cursive;color:var(--ho);margin-bottom:12px}
+.dk .side div{padding:6px 8px;border-radius:7px;color:#cdbab0}
+.dk .side .a{background:#3a2328;color:#fff;font-weight:600}
+.dk .main{flex:999 1 520px;padding:16px 18px}
+.dk h4{margin:0 0 10px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kp div{background:#fff;border:1px solid #e3dcd4;border-radius:10px;padding:10px}
+.kp b{display:block;font-size:20px}
+.kp span{color:#6b625d;font-size:12px}
+.tb{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3dcd4;border-radius:10px;margin-top:12px;font-size:12.5px}
+.tb th,.tb td{text-align:left;padding:7px 9px;border-bottom:1px solid #eee6de}
+.tb th{color:#6b625d;font-weight:600;font-size:12px}
+.wrap{overflow-x:auto}
+.b2{display:inline-block;background:#b3162b;color:#fff;border-radius:8px;padding:6px 11px;font-weight:700;font-size:12px}
+.b2.o{background:#fff;color:#1d1a19;border:1px solid #d8cfc6}
+.cd{background:#fff;border:1px solid #e3dcd4;border-radius:10px;padding:12px;margin-top:12px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sw span{display:flex;align-items:center;gap:6px;border:1px solid #e3dcd4;border-radius:8px;padding:5px 8px;font-size:12px}
+.sw i{width:18px;height:18px;border-radius:5px;border:1px solid #0002}
+.cols{display:flex;gap:14px;flex-wrap:wrap}
+.cols>*{flex:1 1 260px}
+.chart{display:flex;align-items:flex-end;gap:5px;height:90px;margin-top:8px}
+.chart i{flex:1;background:#e2621b;border-radius:3px 3px 0 0}
+.mini{border-radius:10px;overflow:hidden;border:1px solid #d8cfc6;max-width:100%}
+.mini .hero{height:110px}
+.slot{background:#efe7de;border:1px dashed #c9bcae;border-radius:8px;height:64px;display:grid;place-items:center;color:#6b625d;font-size:12px}
+.warn{background:#fff4e5;border:1px solid #f3c58f;border-radius:10px;padding:10px 12px;margin-top:12px}
+</style>
+
+<section class="mk" id="schermate">
+<h2>Le schermate</h2>
+<p class="sub">Mockup di tutte le schermate del sito, del pannello e dello scanner. Sono proposte da discutere: il sito pubblico è disegnato con un allestimento di esempio della festa, che nel sito vero si cambia per ogni evento. Nomi, numeri e prezzi sono di esempio; dove manca un dato c'è un segnaposto tra parentesi quadre.</p>
+
+<h3>Sito pubblico, dal telefono</h3>
+<p class="lead">La maggior parte dei biglietti si comprerà dal telefono, arrivando da Instagram o WhatsApp: per questo il sito è disegnato prima di tutto per il telefono.</p>
+<div class="grid">
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span class="mu">Accedi</span></div>
+<div class="hero"><div class="t">[NOME FESTA]</div><div class="d">Domenica 31 ottobre 2027 · 22:00</div></div>
+<div class="in">
+<div class="mu">[LUOGO], [CITTÀ]</div>
+<p style="margin:8px 0 0">[Due righe sul concept: tema, atmosfera, cosa succede nella serata.]</p>
+<div class="box"><div class="row2"><b>Early bird</b><span class="pill on">in vendita</span></div><div class="row2" style="margin-top:4px"><span class="mu">Restano pochi biglietti</span><b>[PREZZO]</b></div></div>
+<a class="btn">Compra il biglietto</a>
+<div class="box"><div class="row2"><b>Gioca e vinci premi</b><span class="mu">2 giochi</span></div><div class="mu">Cesto della comunità</div><div class="meter"><i></i></div></div>
+</div></div>
+<figcaption><b>1. Home, evento in vetrina.</b> Colori, immagini e font vengono dall'allestimento dell'evento. In alto il nome e la data, subito sotto la fascia in vendita.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span class="mu">Accedi</span></div>
+<div class="in" style="min-height:420px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+<div class="logo" style="font-size:34px">Prossimo evento</div>
+<p class="mu" style="font-size:14px">Stiamo preparando la prossima festa. Lascia la tua email e ti avvisiamo quando aprono le vendite.</p>
+<div class="fld" style="text-align:left">la-tua@email.it</div>
+<a class="btn">Avvisami</a>
+</div></div>
+<figcaption><b>2. Home, nessun evento in vetrina.</b> Pagina neutra tra un evento e l'altro. Il campo email è una proposta: oggi non esiste.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span>‹ Indietro</span><span class="mu">1 di 2</span></div>
+<div class="in">
+<b style="font-size:16px">Scegli i biglietti</b>
+<div class="box" style="border-color:var(--ho)"><div class="row2"><b>Early bird</b><b>[PREZZO]</b></div><div class="row2" style="margin-top:6px"><span class="mu">Fino a esaurimento</span><div class="qty"><span>−</span><b>2</b><span>+</span></div></div></div>
+<div class="box" style="opacity:.6"><div class="row2"><b>Prevendita</b><span class="pill">dopo l'early bird</span></div></div>
+<div class="box" style="opacity:.6"><div class="row2"><b>Ultimi biglietti</b><span class="pill">più avanti</span></div></div>
+<span class="lab">Codice PR</span><div class="fld" style="color:var(--ht)">GIULIA10 <span class="pill g" style="float:right">−10%</span></div>
+<span class="lab">Nome sul biglietto 2</span><div class="fld">Nome e cognome</div>
+<div class="row2" style="margin-top:12px"><span>Totale</span><b>[TOTALE]</b></div>
+<a class="btn">Vai al pagamento</a>
+</div></div>
+<figcaption><b>3. Scelta dei biglietti.</b> Le fasce passano da sole alla successiva. Il codice PR arriva già compilato dal link del PR. Un nome per ogni biglietto.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span>‹ Indietro</span><span class="mu">2 di 2</span></div>
+<div class="in">
+<div class="box" style="background:#2a1608;border-color:#6b3a12"><b>Posti tenuti per te: 28:41</b><div class="mu">Se il tempo scade, i biglietti tornano in vendita.</div></div>
+<div class="box"><div class="row2"><span>2 × Early bird</span><b>[TOTALE]</b></div><div class="mu">Sconto PR GIULIA10 compreso</div></div>
+<a class="btn k">Paga con Apple Pay</a>
+<span class="lab">Oppure carta</span>
+<div class="fld">Numero della carta</div>
+<div style="display:flex;gap:6px"><div class="fld" style="flex:1">MM / AA</div><div class="fld" style="flex:1">CVC</div></div>
+<a class="btn">Paga [TOTALE]</a>
+<p class="mu" style="margin:8px 0 0">Pagamento sicuro con Stripe. Comprando accetti i termini di vendita.</p>
+</div></div>
+<figcaption><b>4. Pagamento.</b> Il conto alla rovescia mostra per quanto restano tenuti i posti. Il riquadro della carta è quello di Stripe, dentro la nostra pagina.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span class="mu">Il mio profilo</span></div>
+<div class="in">
+<div class="pill g">Pagamento confermato</div>
+<b style="display:block;font-size:16px;margin-top:8px">Ci vediamo il 31 ottobre</b>
+<div class="mu">Ordine #A7K2 · ti abbiamo mandato i biglietti per email</div>
+<div class="box" style="display:flex;gap:10px;align-items:center">
+<svg class="qr" viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM14 0h7v7h-7zM0 14h7v7H0z" fill="#000"/><path d="M2 2h3v3H2zM16 2h3v3h-3zM2 16h3v3H2z" fill="#fff"/><path d="M9 1h2v2H9zM9 5h3v2H9zM8 9h2v3H8zM12 9h3v2h-3zM16 9h2v2h-2zM10 13h3v2h-3zM15 13h2v4h-2zM9 17h3v3H9zM18 15h2v2h-2z" fill="#000"/></svg>
+<div><b>Marta Rossi</b><div class="mu">Early bird · biglietto 1 di 2</div><div class="mu">Mostralo all'ingresso</div></div></div>
+<a class="btn k">Aggiungi a Google Wallet</a>
+<a class="btn o">Scarica il PDF</a>
+<a class="btn o">Gioca mentre aspetti</a>
+</div></div>
+<figcaption><b>5. Ordine confermato.</b> Un QR per persona, con nome e fascia. Wallet e PDF subito, e un invito ai giochi.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span class="mu">Esci</span></div>
+<div class="in">
+<b style="font-size:16px">Ciao Marta</b>
+<div class="tabs"><span class="pill on">I miei biglietti</span><span class="pill">Ordini</span><span class="pill">Profilo</span></div>
+<div class="box"><div class="row2"><b>[NOME FESTA]</b><span class="pill g">valido</span></div><div class="mu">31 ottobre 2027 · Early bird · Marta Rossi</div><div class="row2" style="margin-top:8px"><span class="pill">Mostra il QR</span><span class="pill">Wallet</span><span class="pill">PDF</span></div></div>
+<div class="box"><div class="row2"><b>[NOME FESTA]</b><span class="pill g">valido</span></div><div class="mu">31 ottobre 2027 · Early bird · Luca Bianchi</div><div class="row2" style="margin-top:8px"><span class="pill">Cambia nome</span><span class="pill">Mostra il QR</span></div></div>
+<div class="box"><div class="row2"><b>Le mie caramelle</b><b style="color:var(--ho)">340</b></div><div class="mu">Zucco: miglior punteggio 12.480 · 14° in classifica</div></div>
+</div></div>
+<figcaption><b>6. I miei biglietti.</b> Tutti i biglietti dell'account, con QR, Wallet e PDF. Il cambio nome segue le regole dei rimborsi e cambi nome.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span></span></div>
+<div class="in">
+<div class="tabs"><span class="pill on">Accedi</span><span class="pill">Registrati</span></div>
+<span class="lab">Email</span><div class="fld">la-tua@email.it</div>
+<span class="lab">Password</span><div class="fld">••••••••</div>
+<a class="btn">Accedi</a>
+<p class="mu" style="text-align:center">Password dimenticata?</p>
+<div class="box"><b>Registrati</b><div class="mu">Nome, cognome, email, data di nascita e password. Serve per comprare, ritrovare i biglietti e giocare in classifica.</div></div>
+<div class="box"><b>Dopo la registrazione</b><div class="mu">Una sola domanda facoltativa: come ci hai conosciuto. Non chiediamo più la città "per consigliarti eventi".</div></div>
+</div></div>
+<figcaption><b>7. Accedi e registrati.</b> Account obbligatorio per comprare? È una scelta ancora aperta: qui lo è, perché i biglietti e i giochi vanno sul profilo.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span class="mu">Giochi</span></div>
+<div class="in">
+<div class="box"><b>Cesto della comunità</b><div class="mu">62% verso il premio: [PREMIO DI COMUNITÀ]</div><div class="meter"><i></i></div></div>
+<div class="box"><div class="row2"><b>La fuga di Zucco</b><span class="pill on">Gioca</span></div><div class="mu">Runner, partite da 2 minuti</div></div>
+<div class="box"><div class="row2"><b>Escape room</b><span class="pill on">Gioca</span></div><div class="mu">3 chiavi di diamante su 6</div></div>
+<b style="display:block;margin-top:12px">Classifica di Zucco</b>
+<ul class="lb"><li><span>1. notte_nera</span><b>31.200</b></li><li><span>2. zuccamatta</span><b>28.950</b></li><li><span>3. ilvampo</span><b>27.410</b></li><li style="color:var(--ho)"><span>14. Tu</span><b>12.480</b></li></ul>
+<p class="mu">Premi da ritirare alla festa: [PREMI]</p>
+</div></div>
+<figcaption><b>8. Giochi e classifiche.</b> Obiettivo di comunità in alto, poi i giochi e la classifica con la propria posizione evidenziata.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span class="logo">busthorror</span><span class="mu">Area PR</span></div>
+<div class="in">
+<b style="font-size:16px">Ciao Giulia, sei PR</b>
+<div class="box"><span class="mu">Il tuo link</span><div class="row2"><b>busthorror.com/?pr=GIULIA10</b><span class="pill">Copia</span></div><div class="mu">Chi compra con il tuo codice ha il 10% di sconto.</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div class="box"><span class="mu">Biglietti venduti</span><b style="display:block;font-size:20px">23</b></div>
+<div class="box"><span class="mu">Provvigioni</span><b style="display:block;font-size:20px">[€]</b></div></div>
+<div class="box"><span class="mu">Prossimo livello a 25 biglietti</span><div class="meter"><i style="width:92%"></i></div></div>
+<a class="btn o">Richiedi il pagamento</a>
+<div class="mu" style="margin-top:8px">Sei 4ª nella classifica dei PR</div>
+</div></div>
+<figcaption><b>9. Area PR.</b> Link e codice da condividere, vendite, provvigioni, livelli e richiesta di pagamento. Le regole vere sono da decidere con il commercialista.</figcaption></figure>
+</div>
+
+<h3>Pannello degli organizzatori, dal computer</h3>
+<p class="lead">Su <code>busthorror.com/gestione/</code>, solo per gli admin e lo staff con i permessi giusti.</p>
+<div class="grid" style="grid-template-columns:1fr">
+
+<figure class="shot"><div class="dk">
+<div class="side"><b>gestione</b><div class="a">Panoramica</div><div>Eventi e vetrina</div><div>Ordini e rimborsi</div><div>Programma PR</div><div>Giochi</div><div>Utenti e ruoli</div><div>Pagamenti</div></div>
+<div class="main">
+<h4>[NOME FESTA] · 31 ottobre 2027 <span class="b2 o">Apri lo scanner</span></h4>
+<div class="kp"><div><b>412</b><span>biglietti venduti su [CAPIENZA]</span></div><div><b>[€]</b><span>incassato</span></div><div><b>Early bird</b><span>fascia in vendita, 38 rimasti</span></div><div><b>2</b><span>pagamenti da controllare</span></div></div>
+<div class="cols">
+<div class="cd"><b>Vendite per giorno</b><div class="chart"><i style="height:20%"></i><i style="height:35%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:30%"></i><i style="height:55%"></i></div></div>
+<div class="cd"><b>Da dove arrivano</b><table class="tb" style="margin-top:6px"><tbody><tr><td>Codici PR</td><td>58%</td></tr><tr><td>Diretti</td><td>34%</td></tr><tr><td>Giochi</td><td>8%</td></tr></tbody></table></div>
+</div></div></div>
+<figcaption><b>10. Panoramica.</b> Quanto si è venduto, quanto resta, la fascia in vendita e gli avvisi sui pagamenti rimasti a metà.</figcaption></figure>
+
+<figure class="shot"><div class="dk">
+<div class="side"><b>gestione</b><div>Panoramica</div><div class="a">Eventi e vetrina</div><div>Ordini e rimborsi</div><div>Programma PR</div><div>Giochi</div><div>Utenti e ruoli</div><div>Pagamenti</div></div>
+<div class="main">
+<h4>Eventi <span class="b2">Nuovo evento</span></h4>
+<div class="cd" style="border-color:#e2621b"><div class="row2" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="pill on">In vetrina</span> <b>[NOME FESTA]</b><div style="color:#6b625d">31 ottobre 2027 · pubblicato · allestimento "Halloween"</div></div><span class="b2 o">Modifica allestimento</span></div></div>
+<div class="wrap"><table class="tb"><thead><tr><th>Evento</th><th>Data</th><th>Stato</th><th>Biglietti</th><th></th></tr></thead><tbody>
+<tr><td>[NOME FESTA]</td><td>31/10/2027</td><td>Pubblicato</td><td>412</td><td>In vetrina</td></tr>
+<tr><td>[EVENTO SUCCESSIVO]</td><td>[DATA]</td><td>Bozza</td><td>—</td><td><span class="b2 o">Anteprima</span></td></tr>
+<tr><td>[EVENTO SUCCESSIVO 2]</td><td>[DATA]</td><td>Pubblicato</td><td>0</td><td><span class="b2 o">Metti in vetrina</span></td></tr>
+</tbody></table></div>
+<div class="warn"><b>Mettere in vetrina "[EVENTO SUCCESSIVO 2]"?</b><div>La home di busthorror.com mostrerà questo evento con il suo allestimento al posto di "[NOME FESTA]". I biglietti già venduti restano validi.</div><div style="margin-top:8px;display:flex;gap:8px"><span class="b2">Sì, metti in vetrina</span><span class="b2 o">Annulla</span></div></div>
+</div></div>
+<figcaption><b>11. Eventi e vetrina.</b> Gli admin creano gli eventi. Uno solo è in vetrina, e cambiarlo chiede una conferma. Può andare in vetrina solo un evento pubblicato.</figcaption></figure>
+
+<figure class="shot"><div class="dk">
+<div class="side"><b>gestione</b><div>Panoramica</div><div class="a">Eventi e vetrina</div><div>Ordini e rimborsi</div><div>Programma PR</div><div>Giochi</div><div>Utenti e ruoli</div><div>Pagamenti</div></div>
+<div class="main">
+<h4>Allestimento · [NOME FESTA] <span><span class="b2 o">Anteprima della home</span> <span class="b2">Salva</span></span></h4>
+<div class="cols">
+<div>
+<div class="cd"><b>Colori</b><div class="sw"><span><i style="background:#0d0607"></i>Sfondo</span><span><i style="background:#f3e6d6"></i>Testo</span><span><i style="background:#b3162b"></i>Principale</span><span><i style="background:#f07a2a"></i>Accento</span></div><div style="color:#6b625d;font-size:12px;margin-top:6px">Il pannello avvisa se testo e sfondo sono poco leggibili.</div></div>
+<div class="cd"><b>Font dei titoli</b><div class="sw"><span style="font-family:Creepster,cursive;font-size:15px">Creepster</span><span>Inter</span><span>[ALTRI DALLA LISTA]</span></div></div>
+<div class="cd"><b>Immagini</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px"><div class="slot">Copertina</div><div class="slot">Sfondo</div><div class="slot">Logo</div><div class="slot">Locandina</div><div class="slot">Anteprima social</div></div></div>
+</div>
+<div class="cd"><b>Come appare</b><div class="mini" style="margin-top:8px;background:#0d0607;color:#f3e6d6"><div class="hero"><div class="t" style="font-size:24px">[NOME FESTA]</div><div class="d">31 ottobre 2027</div></div><div style="padding:10px"><span style="background:#b3162b;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;display:inline-block">Compra il biglietto</span></div></div>
+<div style="color:#6b625d;font-size:12px;margin-top:8px">Anteprima social: titolo, descrizione e immagine che compaiono quando il link si condivide su WhatsApp o Instagram.</div></div>
+</div></div></div>
+<figcaption><b>12. Allestimento dell'evento.</b> Colori, font e immagini di ogni evento. L'anteprima mostra la home come la vedrà il pubblico, anche per un evento non ancora in vetrina.</figcaption></figure>
+
+<figure class="shot"><div class="dk">
+<div class="side"><b>gestione</b><div>Panoramica</div><div>Eventi e vetrina</div><div class="a">Ordini e rimborsi</div><div>Programma PR</div><div>Giochi</div><div>Utenti e ruoli</div><div>Pagamenti</div></div>
+<div class="main">
+<h4>Ordini <span><span class="b2 o">Esporta CSV</span></span></h4>
+<div class="fld" style="background:#fff;color:#6b625d;border-color:#d8cfc6;margin:0">Cerca per nome, email o numero d'ordine</div>
+<div class="wrap"><table class="tb"><thead><tr><th>Ordine</th><th>Cliente</th><th>Biglietti</th><th>Totale</th><th>Stato</th><th></th></tr></thead><tbody>
+<tr><td>#A7K2</td><td>Marta Rossi</td><td>2 × Early bird</td><td>[€]</td><td><span class="pill g">pagato</span></td><td><span class="b2 o">Rimborsa</span></td></tr>
+<tr><td>#A7J9</td><td>Luca Neri</td><td>1 × Early bird</td><td>[€]</td><td><span class="pill">in attesa</span></td><td></td></tr>
+<tr><td>#A7H1</td><td>Sara Conti</td><td>3 × Early bird</td><td>[€]</td><td><span class="pill r">rimborsato</span></td><td></td></tr>
+</tbody></table></div>
+<div class="cd"><b>Rimborso dell'ordine #A7K2</b><div>Scegli i biglietti da rimborsare: i QR rimborsati smettono subito di funzionare all'ingresso. <span class="b2" style="margin-left:6px">Rimborsa 1 biglietto</span></div></div>
+</div></div>
+<figcaption><b>13. Ordini e rimborsi.</b> Ricerca, stato dei pagamenti, rimborso anche parziale ed esportazione.</figcaption></figure>
+
+<figure class="shot"><div class="dk">
+<div class="side"><b>gestione</b><div>Panoramica</div><div>Eventi e vetrina</div><div>Ordini e rimborsi</div><div class="a">Programma PR</div><div>Giochi</div><div>Utenti e ruoli</div><div>Pagamenti</div></div>
+<div class="main">
+<h4>Programma PR <span class="b2">Aggiungi PR</span></h4>
+<div class="cd"><b>Regole per [NOME FESTA]</b><div>Sconto per chi compra: 10% · Provvigione: [€] a biglietto · Livelli: 10, 25, 50 biglietti</div></div>
+<div class="wrap"><table class="tb"><thead><tr><th>PR</th><th>Codice</th><th>Clic</th><th>Venduti</th><th>Provvigioni</th><th>Pagamento</th></tr></thead><tbody>
+<tr><td>Davide M.</td><td>DAVIDE</td><td>640</td><td>41</td><td>[€]</td><td><span class="pill">richiesto</span> <span class="b2 o">Segna pagato</span></td></tr>
+<tr><td>Giulia R.</td><td>GIULIA10</td><td>410</td><td>23</td><td>[€]</td><td>—</td></tr>
+<tr><td>Ale P.</td><td>ALEP</td><td>95</td><td>4</td><td>[€]</td><td>—</td></tr>
+</tbody></table></div>
+</div></div>
+<figcaption><b>14. Programma PR.</b> Regole per evento, PR con codici, clic, vendite e provvigioni, richieste di pagamento.</figcaption></figure>
+
+<figure class="shot"><div class="dk">
+<div class="side"><b>gestione</b><div>Panoramica</div><div>Eventi e vetrina</div><div>Ordini e rimborsi</div><div>Programma PR</div><div>Giochi</div><div>Utenti e ruoli</div><div class="a">Pagamenti</div></div>
+<div class="main">
+<h4>Pagamenti</h4>
+<div class="cols">
+<div class="cd"><b>Conto Stripe</b><div><span class="pill g">collegato</span> pagamenti e accrediti attivi</div><div style="color:#6b625d;font-size:12px;margin-top:6px">Il collegamento passa da ELEFIX: la chiave segreta di Stripe non sta mai sul sito.</div><span class="b2 o" style="margin-top:8px">Apri Stripe</span></div>
+<div class="cd"><b>Google Wallet</b><div><span class="pill g">attivo</span> add-on ELEFIX</div><div style="color:#6b625d;font-size:12px;margin-top:6px">Se Wallet non risponde, il biglietto vale comunque e il pulsante compare più tardi.</div></div>
+<div class="cd"><b>Titolo fiscale</b><div>Piano B: scontrino all'ingresso</div><div style="color:#6b625d;font-size:12px;margin-top:6px">Con un provider via API (piano A) qui comparirà lo stato di ogni titolo.</div></div>
+</div></div></div>
+<figcaption><b>15. Pagamenti.</b> Stato del collegamento con Stripe, del Wallet e del titolo fiscale.</figcaption></figure>
+</div>
+
+<h3>Scanner all'ingresso, dal telefono dello staff</h3>
+<p class="lead">Su <code>/gestione/scanner/</code>. Funziona anche senza rete: i QR si controllano sul telefono e gli ingressi si inviano appena torna la connessione.</p>
+<div class="grid">
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span>Ingresso · porta 1</span><span class="pill g">online</span></div>
+<div class="cam"><i></i></div>
+<div class="res" style="background:#123d24">
+<div class="pill g">VALIDO</div>
+<div class="big">Marta Rossi</div>
+<div class="mu" style="color:#cfe9d8">Early bird · ordine #A7K2</div>
+<a class="btn" style="background:#2f9e5a">Titolo battuto ✓</a>
+</div>
+<div class="in"><div class="row2"><span class="mu">Entrati</span><b>287 / [CAPIENZA]</b></div></div>
+</div>
+<figcaption><b>16. Biglietto valido.</b> Verde, nome grande, e il pulsante "titolo battuto" per lo scontrino del piano B. In basso il contatore degli ingressi.</figcaption></figure>
+
+<figure class="shot"><div class="ph-f">
+<div class="bar"><span>Ingresso · porta 1</span><span class="pill r">offline · 6 in coda</span></div>
+<div class="cam"><i></i></div>
+<div class="res" style="background:#4a1010">
+<div class="pill r">GIÀ ENTRATO</div>
+<div class="big">Luca Bianchi</div>
+<div class="mu" style="color:#f2c9c9">Entrato alle 23:14 dalla porta 2</div>
+<a class="btn o">Cerca per nome</a>
+</div>
+<div class="in"><div class="mu">Senza rete: 6 ingressi salvati sul telefono, partono appena torna la connessione.</div></div>
+</div>
+<figcaption><b>17. Già entrato, senza rete.</b> Rosso con ora e porta del primo ingresso. Lo stesso schermo copre i biglietti rimborsati o falsi.</figcaption></figure>
+</div>
+</section>
+<!-- MOCKUP:FINE -->
 </main>
 
 <footer><div class="w">Sito su GetInvolved (Django, React, PostgreSQL) dietro un tunnel Cloudflare suo, a parte da ELEFIX. Deploy a <code>git pull</code>.</div></footer>
