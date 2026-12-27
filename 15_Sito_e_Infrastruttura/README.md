@@ -8,6 +8,7 @@ Dove e come gira il sito della festa (biglietti, PR, giochi). Roadmap grafica: [
 
 - Il sito è **GetInvolved** (`github.com/Xp67/GetInvolved`), che diventa un **prodotto a catalogo ELEFIX**, come Airlance.
 - **Un solo evento per sito** (precisato il 2026-12-27). GetInvolved era nata come vetrina dove chiunque creava e pubblicava eventi. La stiamo riconvertendo: ogni istanza vende i biglietti di un solo evento, la festa del 31 ottobre 2027, e ha parti che esistono solo lì (giochi con classifiche, programma PR, pagine e grafica della festa). Gli eventi li crea solo l'admin.
+- **Vetrina allestibile** (decisa il 2026-12-27). Un evento alla volta, prodotto da noi. Ogni evento ha il suo allestimento (colori e immagini) e la vetrina, cioè il sito pubblico, prende quello dell'evento mostrato. Nel pannello gli admin creano gli eventi e scelgono quale va in vetrina; il prossimo allestimento si prepara e si vede in anteprima senza toccare quello online. In lavoro sul branch GetInvolved `feat/vetrina-evento`.
 - **`busthorror.com` è un'istanza ELEFIX.** Ha un container con l'immagine di GetInvolved, Postgres e Redis suoi, un volume per gli upload e il dominio personalizzato collegato da ELEFIX.
 - Dominio, HTTPS, backup del database e aggiornamenti li gestisce ELEFIX. Riferimenti tecnici:
   - `docs/ELEFIX.md` nel repo GetInvolved;
@@ -126,7 +127,7 @@ Il momento critico è l'apertura dell'early bird: molti accessi in pochi minuti.
 - [x] Prodotto ELEFIX, biglietteria, giochi e add-on Wallet sui loro branch
 - [x] Interfaccia d'acquisto, pannello organizzatore (scanner, rimborsi, vendite, collegamento Stripe) e programma PR
 - [x] Chi può creare eventi: solo gli admin (2026-12-27). Il ruolo `Base` di chi si registra non ha più `events.create`, `events.edit_own` e `events.delete_own` (GetInvolved `578ef106`, migrazione `api` 0018)
-- [ ] Convertire i resti della vetrina multi-evento: la home elenca gli eventi pubblici invece di essere la pagina della festa, l'onboarding chiede la città "per consigliarti eventi vicino a te", `/event/:id` e `/api/event/public/` ragionano ancora su più eventi. Elenco nel README di GetInvolved
+- [ ] Vetrina allestibile per evento ed evento in vetrina scelto dal pannello (`feat/vetrina-evento`), che converte anche i resti della vetrina multi-evento: la home elenca gli eventi pubblici invece di essere la pagina della festa, l'onboarding chiede la città "per consigliarti eventi vicino a te", `/event/:id` e `/api/event/public/` ragionano ancora su più eventi. Elenco nel README di GetInvolved
 - [ ] Decidere dove stanno i file dei giochi sul sito (proposte nel README di Zucco)
 - [ ] PR verso `main` riviste e unite: GetInvolved da `integrazione/busthorror`, ELEFIX da `feat/addon-google-wallet`, repo della festa da `docs/sito-busthorror` e `feat/zucco-sito`
 - [ ] **Cambiare la password che era in chiaro in `backend/test_jwt.py`**: è nella cronologia del repo su GitHub
