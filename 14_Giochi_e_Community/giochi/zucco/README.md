@@ -88,6 +88,7 @@ Sono **solo grafica**: `sim.js` non le conosce, non tolgono vite e si fermano se
 | `src/render.js` | Disegna cielo, parallasse, sprite, mani, orda e HUD |
 | `src/gioco.js` | `avviaGioco(elemento, { seme, alTermine, classifica })`: monta il gioco in qualunque pagina, restituisce la funzione per smontarlo |
 | `src/classifica.js` | Il modulo per il nome e l'elenco dei migliori |
+| `src/sito.js` | `opzioniSito()`: sulle pagine del sito, con `window.GiochiSDK`, partite, seme e classifica vengono dal server. Senza SDK ritorna `null` |
 | `server/` | La classifica di prova: rigioca la partita e salva nome e punti |
 | `src/effetti.js` | Tutti gli effetti pixelfx |
 | `src/audio.js` | Musica ed effetti sonori, generati dal browser: nessun file audio |
@@ -117,7 +118,34 @@ docker compose restart classifica
 
 Per azzerarla: `docker compose exec classifica rm /dati/classifica.json`, poi lo stesso `restart`. Alzando `VERSIONE` le partite già in classifica restano, ma i punteggi con regole diverse non sono confrontabili: conviene azzerarla.
 
-Per passare al sito: `avviaGioco` riceve una `classifica` con gli stessi `leggi` e `salva`, e il servizio `classifica` di `docker-compose.yml` si può togliere insieme alla cartella `server/`.
+## Per passare al sito
+
+Il sito è busthorror.com (repo GetInvolved): l'app Django `giochi` apre le partite, dà il seme, riceve il risultato, lo **rigioca con una copia di `sim.js`** e tiene la classifica dei nickname. Le API e l'SDK del browser (`window.GiochiSDK`) sono descritti nel suo `docs/API_GIOCHI.md`.
+
+**Pronto.** `src/sito.js` collega il gioco al sito, e `index.html` lo usa da solo:
+
+```js
+avviaGioco(elemento, opzioniSito() ?? { classifica: classificaDiProva("/api/classifica") });
+```
+
+- Se nella pagina c'è `window.GiochiSDK`, prima di ogni partita (Rigioca compreso) il gioco usa una partita aperta sul server con `GiochiSDK.avviaPartita("zucco")` e il suo seme. La partita si apre in anticipo: la prima al caricamento, la successiva appena ne comincia una, così Rigioca non aspetta la rete. Una partita pronta da più di 10 minuti si rinnova, perché il token scade dopo 31 minuti dall'apertura.
+- A fine partita `inviaRisultato` manda punteggio, durata (`tick / 60`), caramelle e `dati`: tutto `risultato(s)`, con seed e input, quello che serve al server per rigiocarla.
+- La classifica (tasto con la corona e record personale) è quella del sito, con nickname e punti. Il nome non si chiede più: il modulo non compare e al record si vede subito la classifica con l'esito del server.
+- Le partite di prova (`?boss=1`, codice `PADRONE`) non si inviano e non consumano la partita aperta: `avviaGioco` passa `seme({ prova })`.
+- Senza accesso o senza nickname si gioca lo stesso, con un seme locale e fuori classifica. Sotto il punteggio e nella classifica compare l'invito ad accedere o a scegliere il nickname. Lo stesso se il server non ha ancora risposto quando si preme Gioca, o se rifiuta il risultato: si vede il motivo, il gioco non si blocca mai.
+- Senza `GiochiSDK`, come su zucco.getinvolvd.com, tutto resta com'è con la classifica di prova di `server/`. `server/` e il servizio `classifica` di `docker-compose.yml` restano finché il gioco non è spostato sul sito.
+- Nel backend la copia delle regole sta in `backend/giochi/verificatori/zucco/regole/` e si aggiorna con `aggiorna.mjs` (vedi `AGGIORNA.md` lì). **A ogni modifica alle regole** (`VERSIONE` di `sim.js`) va ricopiata e va alzata `versione_regole` del gioco `zucco`, e i due vanno pubblicati insieme.
+
+**Manca, e va deciso: dove stanno i file del gioco sul sito.** Cioè come arrivano nell'immagine di GetInvolved e su quale percorso. Un vincolo c'è: la pagina del gioco deve stare **sulla stessa origine** del sito (busthorror.com), perché `giochi-sdk.js` legge l'accesso dal `localStorage` del sito. Un `<iframe>` da zucco.getinvolvd.com non lo vedrebbe. Due possibilità:
+
+| | Opzione A: copia nel repo GetInvolved | Opzione B: presi da questo repo durante il build |
+|---|---|---|
+| Come | Uno script come quello delle regole copia `index.html`, `stile.css`, `src/`, `assets/` e `pixelfx/src` in una cartella di GetInvolved (es. `client/public/giochi/zucco/`, o una cartella servita da Django). Il gioco risponde su `busthorror.com/giochi/zucco/`, con `<script src="/static/giochi/giochi-sdk.js">` prima del modulo | Una fase del `Dockerfile` di GetInvolved scarica questo repo a un commit fissato (come oggi `pixelfx` nel nostro `Dockerfile`), calcola l'impronta e mette i file nell'immagine sotto `/giochi/zucco/` |
+| Pro | Niente accessi nuovi nel build; quello che va online si vede nel repo del sito; si prova in locale col resto | Una sola copia dei file; il commit fissato dice esattamente che versione è online |
+| Contro | Due copie da tenere allineate (come per `sim.js`); il repo del sito cresce di sprite e moduli | Il build deve poter leggere questo repo (se è privato serve un token tra i segreti del build); un aggiornamento del gioco richiede comunque un commit nel repo del sito per spostare il commit fissato |
+| Da fare in entrambe | Servire i file con l'impronta nel percorso (`/v/<impronta>/`, vedi «Cache»): Cloudflare tiene in cache del browser `.js` e `.css` per 4 ore. Togliere dalla pagina del sito la classifica di prova (basta che ci sia `GiochiSDK`). Verificare che la pagina non venga presa dal routing del client React | |
+
+Nessuna delle due è implementata.
 
 ## Audio
 
@@ -233,7 +261,7 @@ Per toglierlo: `docker compose down`. Per cambiare nome: etichetta `caddy` in `d
 
 La partita è deterministica: con lo stesso seed e gli stessi input il risultato è identico. `alTermine` riceve seed, input e punteggio, e `rigioca(seed, input)` rifà la partita da zero. Il server può quindi ricalcolare il punteggio invece di fidarsi del numero che arriva. Effetti, mani e orda non entrano nel calcolo.
 
-- Il seed va dato dal server con la sessione di gioco, tramite l'opzione `seme` di `avviaGioco`
-- Il backend è in Python: per rigiocare serve un piccolo processo Node, oppure riscrivere `sim.js`. La classifica di prova fa già così, ma il seed lo sceglie ancora il browser
+- Il seed va dato dal server con la sessione di gioco, tramite l'opzione `seme` di `avviaGioco`: sul sito lo fa `src/sito.js`
+- Il backend del sito è in Python: rigioca la partita con un piccolo processo Node e una copia di `sim.js`, come la classifica di prova (dove però il seed lo sceglie ancora il browser). Se Node manca la partita resta valida ma non verificata
 - Il rigioco smaschera i punteggi inventati, non i bot che giocano davvero: per quelli restano i controlli manuali sui primi in classifica
 - Ogni modifica alle regole deve alzare `VERSIONE` in `sim.js`: le partite vecchie non si rigiocano con regole nuove

@@ -1,6 +1,6 @@
 // La classifica vista dal gioco: il modulo per il nome e l'elenco dei migliori.
-// `classificaDiProva` parla col piccolo server di server/classifica.mjs: sul sito avviaGioco ne riceverà
-// una legata al profilo, con la stessa forma, e il nome non servirà più.
+// `classificaDiProva` parla col piccolo server di server/classifica.mjs. Sul sito avviaGioco riceve quella di
+// sito.js, con la stessa forma e `nomeDalProfilo`: il nome è il nickname del profilo e il modulo non compare.
 
 export const LUNGHEZZA_NOME = 16;
 
@@ -80,12 +80,13 @@ export function creaTabellone(trova, classifica, { attesa, alMostra, dopoSalvato
     return voce;
   }
 
-  function mostra({ voci, tua }) {
+  /** `avviso`, facoltativo: una riga sotto l'elenco, per esempio l'invito ad accedere sul sito. */
+  function mostra({ voci, tua, avviso }) {
     const righe = voci.map((v) => riga(v, tua));
     if (tua && !voci.some((v) => v.posizione === tua.posizione)) righe.push(riga(tua, tua));
     elenco.replaceChildren(...righe);
     elenco.hidden = righe.length === 0;
-    avvisa(righe.length ? "" : "Ancora nessuno: il primo posto è libero.");
+    avvisa(avviso || (righe.length ? "" : "Ancora nessuno: il primo posto è libero."));
   }
 
   function nascondi() {
@@ -93,15 +94,15 @@ export function creaTabellone(trova, classifica, { attesa, alMostra, dopoSalvato
     tasto.setAttribute("aria-expanded", "false");
   }
 
-  async function apri() {
+  async function apri(chiedi = () => classifica.leggi(), attendi = "Carico la classifica...") {
     const questa = ++richieste;
     alMostra();
     elenco.hidden = true;
-    avvisa("Carico la classifica...");
+    avvisa(attendi);
     tabella.hidden = false;
     tasto.setAttribute("aria-expanded", "true");
     try {
-      const dati = await classifica.leggi();
+      const dati = await chiedi();
       if (questa === richieste) mostra(dati);
     } catch (errore) {
       if (questa === richieste) avvisa(errore.message);
@@ -151,6 +152,11 @@ export function creaTabellone(trova, classifica, { attesa, alMostra, dopoSalvato
     /** Il record personale apre il modulo; sui telefoni il fuoco aprirebbe subito la tastiera sopra il gioco. */
     proponi(risultato) {
       if (!classifica) return;
+      // Sul sito il nome è il nickname del profilo: si mostra subito la classifica con il risultato inviato.
+      if (classifica.nomeDalProfilo) {
+        apri(() => classifica.salva(null, risultato), "Salvo il punteggio...");
+        return;
+      }
       daSalvare = risultato;
       campo.value = leggiNome();
       modulo.hidden = false;

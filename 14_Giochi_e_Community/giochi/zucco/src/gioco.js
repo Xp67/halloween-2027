@@ -91,7 +91,8 @@ function salvaMuto(valore) {
 const nuovoSeme = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
 /**
- * `seme`: se il server apre la sessione di gioco, è lui a dare il seed.
+ * `seme({ prova })`: se il server apre la sessione di gioco, è lui a dare il seed. `prova` è vero per le partite
+ * che partono dal duello (?boss=1, codice PADRONE), che non vanno in classifica.
  * `alTermine(risultato)`: riceve seed, input e punteggio da mandare al server.
  * `alFotogramma(partita, stato)`: chiamata a ogni fotogramma, per chi vuole seguire la partita da fuori.
  * `classifica`: `{ leggi, salva }`, vedi classifica.js. Senza, il gioco non propone di salvare il nome.
@@ -149,7 +150,7 @@ export async function avviaGioco(radice, { seme = nuovoSeme, alTermine = () => {
     effetti.svuota();
     audio.avvia();
     s = creaPartita(
-      seme(),
+      seme({ prova: daSecondo > 0 }),
       (e) => {
         effetti.evento(e);
         audio.evento(e);
@@ -195,7 +196,9 @@ export async function avviaGioco(radice, { seme = nuovoSeme, alTermine = () => {
     const dolci = s.caramelle === 1 ? "1 caramella" : `${s.caramelle} caramelle`;
     const esitoPartita = s.vinta ? "Hai battuto il Padrone delle Mani!" : `Stage ${s.stage}:`;
     const fuori = s.prova ? " (prova, fuori classifica)" : "";
-    mostraPannello("Rigioca", `${nuovoRecord ? "Nuovo record! " : ""}${esitoPartita} ${punti} punti, ${dolci}${fuori}`);
+    // Sul sito: l'invito ad accedere se la partita non è entrata in classifica per quello.
+    const nota = s.prova ? "" : (classifica?.nota?.() ?? "");
+    mostraPannello("Rigioca", `${nuovoRecord ? "Nuovo record! " : ""}${esitoPartita} ${punti} punti, ${dolci}${fuori}${nota ? ` ${nota}` : ""}`);
     if (nuovoRecord) tabellone.proponi(risultato(s));
     if (!risultatoInviato) alTermine(risultato(s));
     risultatoInviato = false;

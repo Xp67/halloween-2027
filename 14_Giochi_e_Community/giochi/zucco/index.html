@@ -35,7 +35,9 @@
     <script type="module">
       import { classificaDiProva } from "./src/classifica.js";
       import { avviaGioco } from "./src/gioco.js";
-      avviaGioco(document.getElementById("gioco"), { classifica: classificaDiProva("/api/classifica") });
+      import { opzioniSito } from "./src/sito.js";
+      // Sul sito (c'è window.GiochiSDK) partite e classifica sono quelle del sito; altrove la classifica di prova.
+      avviaGioco(document.getElementById("gioco"), opzioniSito() ?? { classifica: classificaDiProva("/api/classifica") });
     </script>
   </body>
 </html>
