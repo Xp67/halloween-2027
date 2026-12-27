@@ -39,7 +39,7 @@ Va decisa per prima, perché da lei dipendono fatturazione, tasse e responsabili
 ## 4. Biglietti e incassi
 
 - I biglietti per le serate di intrattenimento devono essere emessi con sistemi fiscalmente validi (biglietteria automatizzata / piattaforma certificata). Vendiamo da un **sito nostro**: va chiarito con il commercialista come emettere il titolo fiscale (sistema certificato collegato al sito, oppure titolo emesso dal locale). Vedi [05](../05_Biglietteria/README.md).
-- Il sito di vendita richiede termini e condizioni, informativa privacy (GDPR) e politica di rimborso.
+- Il sito di vendita richiede termini e condizioni, informativa privacy (GDPR) e politica di rimborso. Bozze del 2026-12-26, da far rivedere: [bozze/](bozze/).
 - Incassi tracciabili, ricevute o scontrini per il bar.
 
 ## 5. Contratti da avere per iscritto

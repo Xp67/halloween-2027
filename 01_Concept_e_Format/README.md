@@ -6,7 +6,7 @@ L'idea della festa. Va definita per prima, perché capienza, pubblico e tono dec
 
 | Voce | Opzioni / note | Decisione |
 |---|---|---|
-| Data | Sab 30/10/2027 oppure Dom 31/10/2027 (prefestivo) | |
+| Data | Sab 30/10/2027 oppure Dom 31/10/2027 (prefestivo) | **Domenica 31 ottobre 2027** (confermata il 2026-12-27) |
 | Orario | es. 22:00 – 04:00 | |
 | Capienza obiettivo | Sotto o sopra 200 persone cambia i permessi (vedi 04) | |
 | Pubblico | Età, fascia (universitari, 25-35, ecc.), zona di provenienza | |
@@ -37,7 +37,7 @@ Altre feste di Halloween in zona, da controllare nel 2027:
 
 ## Checklist
 
-- [ ] Scelta la data
+- [x] Scelta la data: domenica 31 ottobre 2027
 - [ ] Fissata la capienza obiettivo
 - [ ] Definiti pubblico ed età minima
 - [ ] Scelto tema e nome

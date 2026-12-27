@@ -2,12 +2,13 @@
 
 Festa di Halloween a scopo di lucro. Questa cartella raccoglie tutta l'organizzazione, divisa per macrosezione.
 
-## Date chiave
+## Dominio
 
-- **Sabato 30 ottobre 2027**: serata classica del weekend.
-- **Domenica 31 ottobre 2027**: notte di Halloween vera. Lunedì 1 novembre è festivo (Ognissanti), quindi è una sera prefestiva a tutti gli effetti.
+- **`busthorror.com`**: dominio della festa, già nostro (annotato il 2026-12-26). Sito, biglietti e giochi stanno qui. Dettagli in [15_Sito_e_Infrastruttura](15_Sito_e_Infrastruttura/README.md#domini).
 
-Conviene scegliere la data entro gennaio 2027: da lei dipendono la location e gli artisti.
+## Data
+
+- **Domenica 31 ottobre 2027**, confermata il 2026-12-27. È la notte di Halloween vera e una sera prefestiva: lunedì 1 novembre è festivo (Ognissanti).
 
 ## Macrosezioni
 
@@ -27,7 +28,7 @@ Conviene scegliere la data entro gennaio 2027: da lei dipendono la location e gl
 | 12 | [Timeline e Logistica](12_Timeline_e_Logistica/README.md) | da iniziare |
 | 13 | [Post Evento](13_Post_Evento/README.md) | da iniziare |
 | 14 | [Giochi e Community](14_Giochi_e_Community/README.md) | in corso: giochi browser, classifiche, obiettivo di comunità |
-| 15 | [Sito e Infrastruttura](15_Sito_e_Infrastruttura/README.md) | proposta: GetInvolved sul server, a parte da ELEFIX (tunnel suo), deploy a `git pull` |
+| 15 | [Sito e Infrastruttura](15_Sito_e_Infrastruttura/README.md) | in corso: GetInvolved come prodotto ELEFIX, `busthorror.com` come istanza ELEFIX; lavoro sui branch, da unire |
 
 ## Ordine consigliato
 
